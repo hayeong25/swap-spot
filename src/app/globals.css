@@ -91,9 +91,9 @@ main { margin-block: 1.55rem 2rem; }
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
-  min-height: 47px;
+  min-height: 46px;
   width: 100%;
-  padding: 0.44rem 0.55rem;
+  padding: 0.36rem 0.55rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -217,8 +217,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .dashboard-workspace { flex: 1; }
   .rate-table-wrap { display: flex; flex-direction: column; }
   .rates-header { padding-block: 1rem 0.8rem; }
-  .rate-list { flex: 1; grid-auto-rows: minmax(min-content, 1fr); }
-  .currency-button { height: 100%; min-height: 31px; padding-block: 0.32rem; }
+  .currency-button { min-height: clamp(40px, calc(10dvh - 26px), 48px); padding-block: 0.32rem; }
   .chart-section { padding: 0.9rem; }
   .chart-header { margin-bottom: 0.65rem; }
   .chart-stage { min-height: 17.75rem; padding-block: 0.75rem; }
@@ -253,7 +252,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .header-content { min-height: 3rem; }
   main { margin-block: 0.4rem 0.2rem; }
   .rates-header { padding-block: 0.9rem 0.65rem; }
-  .currency-button { min-height: 29px; padding-block: 0.27rem; }
+  .currency-button { padding-block: 0.27rem; }
   .chart-stage { min-height: 15.25rem; }
   .chart-container { min-height: 10.75rem; }
   .dashboard-workspace, .dashboard-content, .analysis-workspace { gap: 0.65rem; }
@@ -262,7 +261,6 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 
 @media (min-width: 760px) and (max-height: 700px) {
   main { margin-block: 0.25rem 0.15rem; }
-  .currency-button { min-height: 25px; padding-block: 0.17rem; }
   .chart-stage { min-height: 14.25rem; }
   .chart-container { min-height: 9.75rem; }
   .dashboard-workspace, .dashboard-content, .analysis-workspace { gap: 0.55rem; }

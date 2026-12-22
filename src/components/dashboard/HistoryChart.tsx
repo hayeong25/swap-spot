@@ -26,7 +26,9 @@ export default function HistoryChart({ currency, onCurrency }: {
     let active = true;
     let chart: Chart<'line'> | undefined;
 
-    void Promise.all([import('chart.js/auto'), import('chartjs-plugin-zoom')]).then(
+    const fontFamily = getComputedStyle(element).fontFamily;
+    const fontReady = document.fonts.load('12px ' + fontFamily, '0123456789.,-원일별 매매기준율').catch(() => []);
+    void Promise.all([import('chart.js/auto'), import('chartjs-plugin-zoom'), fontReady]).then(
       ([chartModule, zoomModule]) => {
         if (!active) return;
         const ChartConstructor = chartModule.default;
@@ -57,6 +59,7 @@ export default function HistoryChart({ currency, onCurrency }: {
                 border: { color: '#38516b' },
                 ticks: {
                   color: '#a4b7cc',
+                  font: { family: fontFamily },
                   maxTicksLimit: 8,
                   maxRotation: 0,
                   autoSkipPadding: 12,
@@ -66,12 +69,16 @@ export default function HistoryChart({ currency, onCurrency }: {
               y: {
                 grid: { color: '#30445a', drawTicks: false },
                 border: { display: false },
-                ticks: { color: '#b7c7da', maxTicksLimit: 6, padding: 9, callback: (value) => won(Number(value)) },
+                ticks: { color: '#b7c7da', font: { family: fontFamily }, maxTicksLimit: 6, padding: 9, callback: (value) => won(Number(value)) },
               },
             },
             plugins: {
               legend: { display: false },
-              tooltip: { callbacks: { label: (context) => '일별 매매기준율: ' + won(context.parsed.y) } },
+              tooltip: {
+                titleFont: { family: fontFamily },
+                bodyFont: { family: fontFamily },
+                callbacks: { label: (context) => '일별 매매기준율: ' + won(context.parsed.y) },
+              },
               zoom: {
                 zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'x' },
                 pan: { enabled: true, mode: 'x' },

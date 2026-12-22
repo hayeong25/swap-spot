@@ -1,0 +1,48 @@
+{
+  "name": "swap-spot",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "backfill": "tsx --env-file-if-exists=.env.local scripts/backfill-history.ts",
+    "migrate": "tsx --env-file-if-exists=.env.local scripts/migrate-history.ts",
+    "seed:demo": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "@vercel/functions": "^4.0.7",
+    "chart.js": "^4.6.3",
+    "chartjs-plugin-zoom": "^3.0.2",
+    "htmlparser2": "^12.0.0",
+    "jose": "^6.3.1",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "swagger-ui-dist": "^5.36.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "jiti": "^2.7.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

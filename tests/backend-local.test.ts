@@ -163,6 +163,26 @@ describe('daily collection and independent latest rates', () => {
     expect(staleQuotes.find((item) => item.currency_code === 'USD')?.previous_daily_rate).toBeUndefined();
     expect(service.put).not.toHaveBeenCalled();
   });
+
+  it('adds timing to the latest rates from one provider snapshot and omits it for short series', async () => {
+    const { persistHistory } = await import('../src/lib/storage/history');
+    const { getLatestQuotesWithTiming } = await import('../src/lib/analysis/input');
+    const today = '2026-12-21';
+    const history = Array.from({ length: 20 }, (_, index) => row(shiftDate(today, index - 20)));
+    await persistHistory([...history, ...history.slice(1).map((point) => ({ ...point, currency_code: 'CNH' as const }))]);
+    const quoteAt = '2026-12-21T00:00:00.000Z';
+    service.hana.mockResolvedValue([{
+      ...row(today, 'USD', 1400), source: 'hanabank', quote_at: quoteAt, fetched_at: quoteAt,
+      cash_buy_rate: null, cash_sell_rate: null,
+    }]);
+
+    const quotes = await getLatestQuotesWithTiming(new Date('2026-12-21T00:05:00.000Z'));
+    expect(quotes).toMatchObject([
+      { currency_code: 'USD', rate: 1400, timing_recommendation: 'HOLD' },
+      { currency_code: 'CNH', rate: 1400, timing_recommendation: null },
+    ]);
+    expect(service.hana).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('storage failures, restore and alert concurrency', () => {

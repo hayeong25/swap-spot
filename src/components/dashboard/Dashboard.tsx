@@ -32,10 +32,6 @@ export default function Dashboard() {
             <span className="brand-mark" aria-hidden="true">⇄</span>
             <h1 translate="no">Swap Spot</h1>
           </div>
-          <nav className="site-nav" aria-label="대시보드 바로가기">
-            <a href="#chart-heading">차트</a>
-            <a href="#analysis">분석</a>
-          </nav>
         </div>
       </header>
       <main id="dashboard" tabIndex={-1}>
@@ -46,8 +42,8 @@ export default function Dashboard() {
         <div id="analysis" className="analysis-workspace">
           <TimingPanel currency={timing} onCurrency={setTiming} />
           <div className="analysis-actions">
-            <TravelPanel key={travel} currency={travel} onCurrency={setTravel} />
-            <ForecastPanel key={forecast} currency={forecast} onCurrency={setForecast} />
+            <TravelPanel key={'travel-' + travel} currency={travel} onCurrency={setTravel} />
+            <ForecastPanel key={'forecast-' + forecast} currency={forecast} onCurrency={setForecast} />
           </div>
         </div>
         <footer className="disclaimer">

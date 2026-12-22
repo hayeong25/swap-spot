@@ -1,17 +1,20 @@
-__pycache__/
-*.py[cod]
-*.egg-info/
+# Dependencies and generated files
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and data
 .env
+.env.*
+!.env.example
+.data/
+.data-e2e/
 *.db
 *.sqlite
-.venv/
-venv/
-dist/
-build/
-.pytest_cache/
-.claude/
-.mypy_cache/
-.ruff_cache/
 *.log
-.coverage
-htmlcov/
+
+# Playwright output
+playwright-report/
+test-results/

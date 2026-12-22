@@ -70,10 +70,6 @@ Blob 연결 시 Vercel 통합의 자격 증명을 사용합니다.
 
 [Vercel Schedules 설정](https://vercel.com/docs/schedules/configuration) · [예약 경로 인증](https://vercel.com/docs/schedules/handle-runs#path-targets) · [비공개 Blob](https://vercel.com/docs/vercel-blob/private-storage) · [Vercel CLI 배포](https://vercel.com/docs/cli/deploying-from-cli)
 
-## 브라우저 환율 알림
-
-소유자가 잠금을 해제하고 브라우저 알림을 허용하면 지정한 환율에 도달했을 때 알려줍니다. 대시보드를 열어 둔 동안 동작합니다.
-
 ## API와 검증
 
 Swagger UI는 `/docs`, OpenAPI 문서는 `/openapi.json`입니다.

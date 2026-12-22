@@ -70,16 +70,17 @@ main { margin-block: 1.55rem 2rem; }
 #analysis, #chart-heading, #forecast-heading, #dashboard { scroll-margin-top: 1.15rem; }
 .dashboard-workspace { display: grid; grid-template-columns: minmax(17.5rem, 5fr) minmax(0, 11fr); gap: 1rem; }
 .dashboard-content { display: grid; grid-template-rows: minmax(min-content, 1fr) auto; gap: 1rem; min-width: 0; }
-.analysis-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.analysis-workspace { --analysis-padding: 1.25rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .rate-table-wrap, .chart-section, .travel-planner, .forecast-section {
   min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.chart-section, .travel-planner, .forecast-section { padding: 1.25rem; }
+.chart-section { padding: 1.25rem; }
+.analysis-workspace > section { padding: var(--analysis-padding); }
 .units-label { color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; letter-spacing: normal; }
-.rates-header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 1.25rem 1.1rem 0.9rem; }
+.rates-header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 1.5rem 1.1rem 1.1rem; }
 .rates-context { display: flex; align-items: baseline; gap: 0.5rem; }
 .rate-timing-heading { min-inline-size: 3.25rem; text-align: center; }
 .rates-error { margin: 0 1rem 0.75rem; padding: 0.55rem 0.65rem; border-radius: 6px; background: #fcecef; color: #861e2d; font-size: 0.8rem; overflow-wrap: anywhere; }
@@ -90,9 +91,9 @@ main { margin-block: 1.55rem 2rem; }
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
-  min-height: 49px;
+  min-height: 47px;
   width: 100%;
-  padding: 0.5rem 0.55rem;
+  padding: 0.44rem 0.55rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -147,7 +148,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 23rem;
+  min-height: 22.25rem;
   padding: 1.25rem 1.25rem 0.85rem;
   border-radius: 10px;
   background: var(--plot);
@@ -155,7 +156,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .chart-status { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0.2rem; min-height: 2.7rem; color: #c5d5e6; font-size: 0.76rem; }
 .chart-rate { color: #f6fffc; font-size: clamp(1.5rem, 4.3vw, 2.7rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .chart-demo { color: #f6dda7; }
-.chart-container { position: relative; flex: 1; min-height: 16.5rem; margin-top: 0.85rem; }
+.chart-container { position: relative; flex: 1; min-height: 15.75rem; margin-top: 0.85rem; }
 .chart-container canvas { position: absolute; inset: 0; max-width: 100%; }
 
 .analysis-card-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
@@ -215,14 +216,15 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   main { margin-block: 0.75rem 0.45rem; }
   .dashboard-workspace { flex: 1; }
   .rate-table-wrap { display: flex; flex-direction: column; }
-  .rates-header { padding-block: 0.75rem 0.55rem; }
+  .rates-header { padding-block: 1rem 0.8rem; }
   .rate-list { flex: 1; grid-auto-rows: minmax(min-content, 1fr); }
-  .currency-button { height: 100%; min-height: 32px; padding-block: 0.35rem; }
+  .currency-button { height: 100%; min-height: 31px; padding-block: 0.32rem; }
   .chart-section { padding: 0.9rem; }
   .chart-header { margin-bottom: 0.65rem; }
-  .chart-stage { min-height: 18.5rem; padding-block: 0.75rem; }
+  .chart-stage { min-height: 17.75rem; padding-block: 0.75rem; }
   .chart-status { min-height: 0; }
-  .chart-container { min-height: 13rem; margin-top: 0.55rem; }
+  .chart-container { min-height: 12.25rem; margin-top: 0.55rem; }
+  .analysis-workspace > section { padding-block: calc(var(--analysis-padding) + 0.375rem); }
   .travel-result-card { margin-top: 0.65rem; }
   .travel-target { padding-top: 0.35rem; }
   .forecast-section .period-btn { min-height: 36px; }
@@ -250,21 +252,21 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 @media (min-width: 760px) and (max-height: 760px) {
   .header-content { min-height: 3rem; }
   main { margin-block: 0.4rem 0.2rem; }
-  .rates-header { padding-block: 0.65rem 0.4rem; }
-  .currency-button { min-height: 30px; padding-block: 0.3rem; }
-  .chart-stage { min-height: 16rem; }
-  .chart-container { min-height: 11.5rem; }
+  .rates-header { padding-block: 0.9rem 0.65rem; }
+  .currency-button { min-height: 29px; padding-block: 0.27rem; }
+  .chart-stage { min-height: 15.25rem; }
+  .chart-container { min-height: 10.75rem; }
   .dashboard-workspace, .dashboard-content, .analysis-workspace { gap: 0.65rem; }
-  .analysis-workspace section { padding: 0.85rem; }
+  .analysis-workspace { --analysis-padding: 0.85rem; }
 }
 
 @media (min-width: 760px) and (max-height: 700px) {
   main { margin-block: 0.25rem 0.15rem; }
-  .currency-button { min-height: 26px; padding-block: 0.2rem; }
-  .chart-stage { min-height: 15rem; }
-  .chart-container { min-height: 10.5rem; }
+  .currency-button { min-height: 25px; padding-block: 0.17rem; }
+  .chart-stage { min-height: 14.25rem; }
+  .chart-container { min-height: 9.75rem; }
   .dashboard-workspace, .dashboard-content, .analysis-workspace { gap: 0.55rem; }
-  .analysis-workspace section { padding-block: 0.65rem; }
+  .analysis-workspace > section { padding-block: 1.025rem; }
   .analysis-card-heading { margin-bottom: 0.6rem; }
   .forecast-section .analysis-card-heading { margin-bottom: 0.4rem; }
   #forecast-result { row-gap: 0.2rem; }
@@ -276,8 +278,8 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 }
 
 @media (760px <= width < 900px) {
-  .chart-stage { min-height: 13rem; }
-  .chart-container { min-height: 8rem; }
+  .chart-stage { min-height: 12.25rem; }
+  .chart-container { min-height: 7.25rem; }
   .travel-form { grid-template-columns: minmax(0, 1fr); }
   #travel-analyze-btn { justify-self: start; }
   #forecast-result { grid-template-columns: minmax(0, 1fr); justify-items: start; }
@@ -296,12 +298,13 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .dashboard-workspace, .analysis-workspace { grid-template-columns: minmax(0, 1fr); }
   .dashboard-workspace, .dashboard-content, .analysis-workspace { gap: 0.8rem; }
   .rate-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.35rem; }
-  .rates-header { padding-block: 0.95rem 0.55rem; }
-  .travel-planner, .forecast-section, .chart-section { padding: 0.95rem; }
+  .rates-header { padding-block: 1.2rem 0.8rem; }
+  .analysis-workspace { --analysis-padding: 0.95rem; }
+  .chart-section { padding: 0.95rem; }
   .rate-value-cell { flex-direction: column; align-items: flex-end; gap: 0.15rem; }
   .rate-timing { min-inline-size: 2.15rem; }
-  .chart-stage { padding: 0.85rem; min-height: 15rem; }
-  .chart-container { min-height: 12.75rem; margin-top: 0.55rem; }
+  .chart-stage { padding: 0.85rem; min-height: 14.25rem; }
+  .chart-container { min-height: 12rem; margin-top: 0.55rem; }
   .chart-header { gap: 0.6rem; margin-bottom: 0.65rem; }
 }
 

@@ -55,7 +55,13 @@ export default function HistoryChart({ currency, onCurrency }: {
               x: {
                 grid: { display: false },
                 border: { color: '#38516b' },
-                ticks: { color: '#a4b7cc', maxTicksLimit: 10, maxRotation: 0, autoSkipPadding: 12 },
+                ticks: {
+                  color: '#a4b7cc',
+                  maxTicksLimit: 8,
+                  maxRotation: 0,
+                  autoSkipPadding: 12,
+                  callback(value) { return this.getLabelForValue(Number(value)).slice(5); },
+                },
               },
               y: {
                 grid: { color: '#30445a', drawTicks: false },

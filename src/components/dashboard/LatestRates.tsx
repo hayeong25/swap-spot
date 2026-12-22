@@ -18,7 +18,7 @@ export default function LatestRates({ quotes, error, selectedCurrency, onCurrenc
   return (
     <section className="rate-table-wrap" aria-labelledby="rates-heading">
       <div className="rates-header">
-        <h2 id="rates-heading">최신 환율</h2>
+        <h2 id="rates-heading">통화별 환율</h2>
         <span className="units-label">원화 기준</span>
       </div>
       {error && <p role="status" className="rates-error">{error}{quotes?.length ? ' · 이전 환율 표시 중' : ''}</p>}

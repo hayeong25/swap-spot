@@ -122,20 +122,20 @@ export default function HistoryChart({ currency, onCurrency }: {
       {rates && rates.length > 0 && (
         <div className="chart-tools">
           <details className="chart-values">
-          <summary>일별 값 보기</summary>
-          <table>
-            <thead><tr><th scope="col">기준일</th><th scope="col">매매기준율{currency === 'JPY' ? ' (100엔당)' : ''}</th></tr></thead>
-            <tbody>{rates.map((point) => <tr key={point.date}><td>{point.date}</td><td>{won(point.rate)}</td></tr>)}</tbody>
-          </table>
+            <summary>일별 값 보기</summary>
+            <table>
+              <thead><tr><th scope="col">기준일</th><th scope="col">매매기준율{currency === 'JPY' ? ' (100엔당)' : ''}</th></tr></thead>
+              <tbody>{rates.map((point) => <tr key={point.date}><td>{point.date}</td><td>{won(point.rate)}</td></tr>)}</tbody>
+            </table>
           </details>
           <details className="chart-navigation">
             <summary>차트 도구</summary>
             <div className="zoom-controls" role="group" aria-label="차트 탐색 도구">
-            <button type="button" aria-label="차트 왼쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: 80, y: 0 })}>‹</button>
-            <button type="button" aria-label="차트 오른쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: -80, y: 0 })}>›</button>
-            <button type="button" aria-label="차트 축소" onClick={() => chartInstance.current?.zoom({ x: 0.8, y: 1 })}>−</button>
-            <button type="button" aria-label="차트 확대" onClick={() => chartInstance.current?.zoom({ x: 1.2, y: 1 })}>+</button>
-            <button type="button" onClick={() => chartInstance.current?.resetZoom('none')}>초기화</button>
+              <button type="button" aria-label="차트 왼쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: 80, y: 0 })}>‹</button>
+              <button type="button" aria-label="차트 오른쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: -80, y: 0 })}>›</button>
+              <button type="button" aria-label="차트 축소" onClick={() => chartInstance.current?.zoom({ x: 0.8, y: 1 })}>−</button>
+              <button type="button" aria-label="차트 확대" onClick={() => chartInstance.current?.zoom({ x: 1.2, y: 1 })}>+</button>
+              <button type="button" onClick={() => chartInstance.current?.resetZoom('none')}>초기화</button>
             </div>
           </details>
         </div>

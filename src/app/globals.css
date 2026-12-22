@@ -154,6 +154,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .chart-rate { color: #f6fffc; font-size: clamp(1.5rem, 4.3vw, 2.7rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .chart-demo { color: #f6dda7; }
 .chart-container { position: relative; flex: 1; min-height: 16.5rem; margin-top: 0.85rem; }
+.chart-container canvas { max-width: 100%; }
 
 .chart-tools { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.65rem; flex-wrap: wrap; padding-block-start: 0.55rem; }
 .chart-values { flex: 1; min-width: min(100%, 9rem); color: var(--text-secondary); font-size: 0.82rem; }

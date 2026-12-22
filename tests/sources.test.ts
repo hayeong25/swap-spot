@@ -1,7 +1,56 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { fetchDaily } from '../src/lib/rates/sources/koreaexim'
+import { fetchHanaQuotes, parseHanaQuotes } from '../src/lib/rates/sources/hanabank'
 import { checkEcos } from '../src/lib/rates/sources/ecos'
 
+const hanaTable = [
+  '<div><span><em>고시일시</em> : <strong>2026년12월21일</strong> <strong>15시08분11초</strong></span>',
+  '<span><em>조회시각</em> : <strong>2026년12월22일 09시11분00초</strong></span></div>',
+  '<table><thead><tr><th rowspan="3">통화</th><th colspan="4">현찰</th><th colspan="2">송금</th><th rowspan="3">매매<br>기준율</th></tr>',
+  '<tr><th colspan="2">사실 때</th><th colspan="2">파실 때</th><th rowspan="2">보낼 때</th><th rowspan="2">받을 때</th></tr>',
+  '<tr><th>환율</th><th>Spread</th><th>환율</th><th>Spread</th></tr></thead>',
+  '<tbody><tr><td>일본 JPY (100)</td><td>941</td><td>1</td><td>899</td><td>2</td><td>920</td><td>900</td><td>910.05</td></tr>',
+  '<tr><td>태국 THB</td><td>40</td><td>3</td><td>38</td><td>4</td><td>39</td><td>38</td><td>38.50</td></tr>',
+  '<tr><td>중국 CNY</td><td>200</td><td>5</td><td>190</td><td>6</td><td>196</td><td>194</td><td>195</td></tr>',
+  '<tr><td>미국 USD</td><td>1,450</td><td>7</td><td>1,400</td><td>8</td><td>1,435</td><td>1,415</td><td>-</td></tr></tbody></table>',
+].join('')
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
+})
+
+test('Hana expands grouped header cells and keeps the upstream time and currency basis', () => {
+  const rates = parseHanaQuotes(hanaTable, new Date('2026-12-22T00:11:01Z'))
+  expect(rates.map(({ currency_code }) => currency_code)).toEqual(['JPY', 'THB', 'CNY'])
+  expect(rates[0]).toMatchObject({
+    rate: 910.05, cash_buy_rate: 899, cash_sell_rate: 941, tt_buy_rate: 900, tt_sell_rate: 920,
+    spread: 42, rate_date: '2026-12-21', quote_at: '2026-12-21T15:08:11+09:00',
+    fetched_at: '2026-12-22T00:11:01.000Z',
+  })
+})
+
+test('Hana does not substitute lookup time for an unverified quote time', () => {
+  const html = hanaTable.replace('고시일시', '조회기준')
+  expect(parseHanaQuotes(html, new Date('2026-12-22T00:11:01Z'))[0]).toMatchObject({
+    quote_at: null, rate_date: '',
+  })
+  expect(parseHanaQuotes('<table><tr><td>USD</td><td>1,200</td></tr></table>')).toEqual([])
+})
+
+test('Hana sends a dated latest-publication POST then falls back to GET with the same fields', async () => {
+  const fetcher = vi.fn()
+    .mockResolvedValueOnce(Response.json([{ errorCode: 'OCOM14104' }]))
+    .mockResolvedValueOnce(new Response(hanaTable, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))
+  vi.stubGlobal('fetch', fetcher)
+  expect(await fetchHanaQuotes()).toHaveLength(3)
+  const postOptions = fetcher.mock.calls[0][1]
+  expect(postOptions.method).toBe('POST')
+  expect(postOptions.body.get('pbldDvCd')).toBe('0')
+  expect(postOptions.body.get('inqStrDt')).toMatch(/^\d{8}$/)
+  const fallbackUrl = new URL(fetcher.mock.calls[1][0])
+  expect(fallbackUrl.searchParams.get('inqStrDt')).toBe(postOptions.body.get('inqStrDt'))
+})
 
 test('Korea Exim accepts empty days and normalizes JPY without merging CNY with CNH', async () => {
   vi.stubEnv('KOREAEXIM_API_KEY', 'fixture-only')

@@ -46,9 +46,6 @@ export default function Dashboard() {
             <ForecastPanel key={'forecast-' + forecast} currency={forecast} onCurrency={setForecast} />
           </div>
         </div>
-        <footer className="disclaimer">
-          <p>과거 환율을 바탕으로 한 참고 정보입니다.</p>
-        </footer>
       </main>
     </>
   );

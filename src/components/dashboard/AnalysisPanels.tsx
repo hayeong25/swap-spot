@@ -1,68 +1,31 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { CurrencySelect } from './CurrencySelect';
-import { currencies, dateInSeoul, type Currency, won } from './model';
+import { dateInSeoul, type Currency, won } from './model';
 import { useRequest } from './request-resource';
 
 type Recommendation = 'BUY' | 'HOLD' | 'WAIT';
 type Timing = {
   recommendation?: Recommendation;
   confidence?: number;
-  current_rate?: number;
-  percentile_90d?: number | null;
-  ma_short?: number;
-  ma_long?: number;
-  signals?: Record<string, Recommendation>;
 };
-type Travel = Timing & {
+type Travel = {
+  recommendation?: Recommendation;
   days_remaining?: number;
   urgency?: 'immediate' | 'urgent' | 'caution' | 'relaxed';
-  urgency_label?: string;
-  message?: string;
-  tip?: string;
   target_rate?: number | null;
 };
 type Forecast = {
   error?: string;
-  current_rate?: number;
-  annual_volatility_pct?: number;
   horizons: {
     weeks: number;
-    distribution: { p25: number; p75: number };
     targets: { rate: number; probability: number; label: string }[];
   }[];
 };
 
 const timingLabels = { BUY: '매수 적기', HOLD: '관망', WAIT: '대기' };
-const timingDescriptions = {
-  BUY: '복합 분석 결과 지금 환전이 유리한 시점입니다. 환율이 낮거나 추가 상승 전에 환전을 고려하세요.',
-  HOLD: '환율이 평균 수준입니다. 급하지 않다면 추이를 지켜보세요.',
-  WAIT: '현재 환율이 최근 대비 높은 수준입니다. 하락을 기다려보는 것을 추천합니다.',
-};
 const travelLabels = { BUY: '지금 환전', HOLD: '조금 더 관망', WAIT: '하락 대기' };
-const signalNames: Record<string, string> = { moving_average: '이동평균', percentile: '백분위', bollinger: '볼린저' };
-
-function Signals({ signals }: { signals?: Timing['signals'] }) {
-  if (!signals) return '—';
-  return Object.entries(signals).map(([key, signal]) => (
-    <span className={'signal-tag ' + signal} key={key}>{signalNames[key] || key}: {timingLabels[signal] || signal}</span>
-  ));
-}
-
-function Detail({ label, children, kind, wide = false }: {
-  label: string;
-  children: ReactNode;
-  kind: 'timing' | 'travel';
-  wide?: boolean;
-}) {
-  return (
-    <div className={kind + '-detail-item' + (wide ? ' detail-wide' : '')}>
-      <div className="label">{label}</div>
-      <div className="value">{children}</div>
-    </div>
-  );
-}
 
 type PanelProps = { currency: Currency; onCurrency: (currency: Currency) => void };
 
@@ -81,23 +44,10 @@ export function TimingPanel({ currency, onCurrency }: PanelProps) {
         {result?.error && <div className="timing-loading">분석 실패 · {result.error}</div>}
         {data && !recommendation && <div className="timing-loading">데이터 부족</div>}
         {data && recommendation && (
-          <>
-            <div className={'timing-badge ' + recommendation}>
-              <span>{timingLabels[recommendation]}</span>
-              {data.confidence != null && <span className="confidence">신뢰도 {Math.round(data.confidence * 100)}%</span>}
-            </div>
-            <details className="analysis-details">
-              <summary>분석 근거</summary>
-              <div className="timing-details">
-                <Detail kind="timing" label={currency + '/KRW' + (currencies[currency].unit === 100 ? ' (100엔당)' : '')} wide>{timingDescriptions[recommendation]}</Detail>
-                <Detail kind="timing" label="현재 환율">{won(data.current_rate)}</Detail>
-                <Detail kind="timing" label="90일 내 위치">{data.percentile_90d == null ? '—' : data.percentile_90d + '% (상위 ' + (100 - data.percentile_90d).toFixed(1) + '%)'}</Detail>
-                <Detail kind="timing" label="단기 이동평균 5일">{won(data.ma_short)}</Detail>
-                <Detail kind="timing" label="장기 이동평균 20일">{won(data.ma_long)}</Detail>
-                <Detail kind="timing" label="시그널 분석" wide><Signals signals={data.signals} /></Detail>
-              </div>
-            </details>
-          </>
+          <div className={'timing-badge ' + recommendation}>
+            <span>{timingLabels[recommendation]}</span>
+            {data.confidence != null && <span className="confidence">신뢰도 {Math.round(data.confidence * 100)}%</span>}
+          </div>
         )}
       </div>
     </section>
@@ -154,20 +104,6 @@ export function TravelPanel({ currency, onCurrency }: PanelProps) {
               {data.days_remaining != null && <span>D-{data.days_remaining}</span>}
             </div>
             {data.target_rate != null && <p className="travel-target">목표 환율 <strong>{won(data.target_rate)}</strong></p>}
-            <details className="analysis-details">
-              <summary>추천 근거</summary>
-              <div className="travel-info">
-                {data.urgency_label && <strong>{data.urgency_label}</strong>}
-                <div className="travel-message">{data.message}</div>
-                <div className="travel-tip">{data.tip}</div>
-              </div>
-              <div className="travel-details">
-                <Detail kind="travel" label="현재 환율">{won(data.current_rate)}</Detail>
-                <Detail kind="travel" label="90일 백분위">{data.percentile_90d == null ? '—' : data.percentile_90d.toFixed(1) + '%'}</Detail>
-                <Detail kind="travel" label="신뢰도">{data.confidence == null ? '—' : Math.round(data.confidence * 100) + '%'}</Detail>
-                <Detail kind="travel" label="시그널"><Signals signals={data.signals} /></Detail>
-              </div>
-            </details>
           </div>
         )}
       </div>
@@ -217,15 +153,6 @@ export function ForecastPanel({ currency, onCurrency }: PanelProps) {
                 </div>
               );
             })}
-            <details className="analysis-details">
-              <summary>예측 범위와 지표</summary>
-              <ul className="forecast-stats">
-                <li>예측 기간 {dateInSeoul().slice(5)} ~ {dateInSeoul(horizon.weeks * 7).slice(5)}</li>
-                <li>예측 범위 (중앙 50%) {won(horizon.distribution.p25)} ~ {won(horizon.distribution.p75)}</li>
-                <li>현재 환율 {won(data.current_rate)}</li>
-                {data.annual_volatility_pct != null && <li>연간 변동성 {data.annual_volatility_pct}%</li>}
-              </ul>
-            </details>
           </div>
         )}
       </div>

@@ -152,8 +152,6 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .chart-container { position: relative; flex: 1; min-height: 16.5rem; margin-top: 0.85rem; }
 .chart-container canvas { max-width: 100%; }
 
-.analysis-details summary { width: fit-content; min-height: 44px; padding: 0.7rem 0.35rem; color: var(--accent-dark); font-size: 0.84rem; cursor: pointer; }
-.analysis-details summary:hover { text-decoration: underline; }
 .timing-panel h2, .travel-planner h2, .forecast-section h2 { margin-bottom: 0.9rem; }
 .timing-result { margin-top: 1rem; }
 .timing-badge, .travel-badge {
@@ -169,17 +167,10 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   font-weight: 700;
 }
 .timing-badge .confidence { font-size: 0.8rem; }
-.analysis-details { margin-block-start: 0.3rem; }
-.timing-badge.BUY, .signal-tag.BUY, .travel-badge.urgency-relaxed { color: var(--green); background: #e7f3ee; }
-.timing-badge.HOLD, .signal-tag.HOLD, .travel-badge.urgency-caution { color: var(--yellow); background: #fff4dd; }
-.timing-badge.WAIT, .signal-tag.WAIT, .travel-badge.urgency-immediate { color: var(--red); background: #faecee; }
+.timing-badge.BUY, .travel-badge.urgency-relaxed { color: var(--green); background: #e7f3ee; }
+.timing-badge.HOLD, .travel-badge.urgency-caution { color: var(--yellow); background: #fff4dd; }
+.timing-badge.WAIT, .travel-badge.urgency-immediate { color: var(--red); background: #faecee; }
 .travel-badge.urgency-urgent { color: #9a4b16; background: #fff0e2; }
-.timing-details, .travel-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.9rem; }
-.detail-wide { grid-column: 1 / -1; }
-.timing-detail-item, .travel-detail-item { padding-block: 0.62rem; min-width: 0; border-bottom: 1px solid #e4ebf2; }
-.timing-detail-item .label, .travel-detail-item .label { color: var(--text-secondary); font-size: 0.77rem; }
-.timing-detail-item .value, .travel-detail-item .value { margin-block-start: 0.17rem; font-size: 0.91rem; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.signal-tag { display: inline-block; margin: 0.22rem 0.32rem 0.1rem 0; padding: 0.15rem 0.42rem; border-radius: 4px; font-size: 0.74rem; }
 .travel-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.75rem; }
 .travel-input-group { display: grid; gap: 0.35rem; }
 .travel-input-label { color: var(--text-secondary); font-size: 0.8rem; font-weight: 650; }
@@ -197,8 +188,6 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 #travel-analyze-btn:not(:disabled):hover, #forecast-btn:not(:disabled):hover { background: var(--accent-dark); }
 .field-error { color: var(--red); font-size: 0.78rem; }
 .travel-result-card { margin-top: 1rem; }
-.travel-info { padding-block-start: 0.6rem; font-size: 0.88rem; }
-.travel-tip { color: var(--text-secondary); margin-top: 0.25rem; }
 .travel-target { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.35rem 0; color: var(--text-secondary); font-size: 0.88rem; }
 .travel-target strong { color: var(--text); font-variant-numeric: tabular-nums; }
 .travel-loading, .timing-loading, .forecast-loading { margin-top: 0.65rem; color: var(--text-secondary); font-size: 0.86rem; }
@@ -206,7 +195,6 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .forecast-controls { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .forecast-horizon-card { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
 .forecast-meta { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.45rem 0.75rem; margin-bottom: 0.55rem; color: var(--text-secondary); font-size: 0.83rem; }
-.forecast-stats { margin: 0; padding-inline-start: 1.35rem; color: var(--text-secondary); font-size: 0.83rem; }
 .target-row { display: grid; grid-template-columns: minmax(5.45rem, max-content) minmax(1.5rem, 1fr) 3ch; align-items: center; gap: 0.65rem; padding-block: 0.27rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
 .target-bar-wrap { height: 0.35rem; overflow: hidden; background: #e4edf7; border-radius: 4px; }
 .target-bar { height: 100%; border-radius: 4px; background: var(--accent); }

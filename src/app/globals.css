@@ -152,8 +152,9 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .chart-container { position: relative; flex: 1; min-height: 16.5rem; margin-top: 0.85rem; }
 .chart-container canvas { max-width: 100%; }
 
-.timing-panel h2, .travel-planner h2, .forecast-section h2 { margin-bottom: 0.9rem; }
-.timing-result { margin-top: 1rem; }
+.analysis-card-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
+.analysis-card-heading h2 { min-width: 0; }
+.analysis-currency { flex: none; padding: 0.15rem 0.5rem; border-radius: 5px; background: var(--accent-soft); color: var(--accent-dark); font-size: 0.76rem; font-weight: 700; }
 .timing-badge, .travel-badge {
   display: flex;
   align-items: center;
@@ -166,15 +167,13 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   font-size: 1rem;
   font-weight: 700;
 }
-.timing-badge .confidence { font-size: 0.8rem; }
 .timing-badge.BUY, .travel-badge.urgency-relaxed { color: var(--green); background: #e7f3ee; }
 .timing-badge.HOLD, .travel-badge.urgency-caution { color: var(--yellow); background: #fff4dd; }
 .timing-badge.WAIT, .travel-badge.urgency-immediate { color: var(--red); background: #faecee; }
 .travel-badge.urgency-urgent { color: #9a4b16; background: #fff0e2; }
-.travel-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.75rem; }
-.travel-input-group { display: grid; gap: 0.35rem; }
+.travel-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.35rem 0.65rem; }
+.travel-input-group { display: grid; gap: 0.3rem; min-width: 0; }
 .travel-input-label { color: var(--text-secondary); font-size: 0.8rem; font-weight: 650; }
-#travel-analyze-btn { grid-column: 1 / -1; justify-self: start; }
 #travel-analyze-btn, #forecast-btn {
   min-height: 44px;
   padding: 0.4rem 0.9rem;
@@ -186,13 +185,12 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   font-weight: 680;
 }
 #travel-analyze-btn:not(:disabled):hover, #forecast-btn:not(:disabled):hover { background: var(--accent-dark); }
-.field-error { color: var(--red); font-size: 0.78rem; }
+.field-error { grid-column: 1 / -1; color: var(--red); font-size: 0.78rem; }
 .travel-result-card { margin-top: 1rem; }
 .travel-target { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.35rem 0; color: var(--text-secondary); font-size: 0.88rem; }
 .travel-target strong { color: var(--text); font-variant-numeric: tabular-nums; }
 .travel-loading, .timing-loading, .forecast-loading { margin-top: 0.65rem; color: var(--text-secondary); font-size: 0.86rem; }
 
-.forecast-controls { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .forecast-horizon-card { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
 .forecast-meta { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.45rem 0.75rem; margin-bottom: 0.55rem; color: var(--text-secondary); font-size: 0.83rem; }
 .target-row { display: grid; grid-template-columns: minmax(5.45rem, max-content) minmax(1.5rem, 1fr) 3ch; align-items: center; gap: 0.65rem; padding-block: 0.27rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
@@ -237,7 +235,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .chart-stage { min-height: 15rem; }
   .chart-container { min-height: 10.5rem; }
   .analysis-workspace section { padding-block: 0.65rem; }
-  .analysis-workspace h2 { margin-bottom: 0.6rem; }
+  .analysis-card-heading { margin-bottom: 0.6rem; }
 }
 
 @media (max-width: 900px) {
@@ -270,6 +268,3 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .rate-value-cell strong { font-size: clamp(0.79rem, 3.55vw, 0.95rem); }
 }
 
-@media (max-width: 360px) {
-  .travel-form { grid-template-columns: minmax(0, 1fr); }
-}

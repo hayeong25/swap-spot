@@ -12,16 +12,7 @@ export default function Dashboard() {
   const latest = useRequestSnapshot(quoteResource);
   const quotes = latest?.data;
   const error = latest?.error;
-  const [timing, setTiming] = useState<Currency>('USD');
-  const [travel, setTravel] = useState<Currency>('JPY');
-  const [forecast, setForecast] = useState<Currency>('USD');
-  const [chart, setChart] = useState<Currency>('USD');
-  const selectCurrency = (currency: Currency) => {
-    setTiming(currency);
-    setTravel(currency);
-    setForecast(currency);
-    setChart(currency);
-  };
+  const [currency, setCurrency] = useState<Currency>('USD');
 
   return (
     <>
@@ -36,14 +27,14 @@ export default function Dashboard() {
       </header>
       <main id="dashboard" tabIndex={-1}>
         <div id="market" className="market-workspace">
-          <LatestRates quotes={quotes} error={error} selectedCurrency={chart} onCurrency={selectCurrency} />
-          <HistoryChart currency={chart} onCurrency={setChart} />
+          <LatestRates quotes={quotes} error={error} selectedCurrency={currency} onCurrency={setCurrency} />
+          <HistoryChart currency={currency} onCurrency={setCurrency} />
         </div>
         <div id="analysis" className="analysis-workspace">
-          <TimingPanel currency={timing} onCurrency={setTiming} />
+          <TimingPanel currency={currency} />
           <div className="analysis-actions">
-            <TravelPanel key={'travel-' + travel} currency={travel} onCurrency={setTravel} />
-            <ForecastPanel key={'forecast-' + forecast} currency={forecast} onCurrency={setForecast} />
+            <TravelPanel currency={currency} />
+            <ForecastPanel currency={currency} />
           </div>
         </div>
       </main>

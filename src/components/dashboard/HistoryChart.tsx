@@ -96,7 +96,7 @@ export default function HistoryChart({ currency, onCurrency }: {
       <div className="chart-header">
         <h2 id="chart-heading">환율 추이 <span className="units-label">일별 매매기준율</span></h2>
         <div className="chart-controls">
-          <CurrencySelect id="chart-currency" value={currency} onChange={onCurrency} compact />
+          <CurrencySelect id="chart-currency" value={currency} onChange={onCurrency} />
           <div className="period-buttons" aria-label="조회 기간">
             {periods.map(([value, label]) => (
               <button key={value} type="button" data-days={value} aria-pressed={days === value} className={'period-btn' + (days === value ? ' active' : '')} onClick={() => setDays(value)}>{label}</button>

@@ -19,7 +19,11 @@ export function GET() {
       },
     },
     paths: {
-      '/api/rates/latest': { get: { summary: 'Latest exchange rates', responses: success } },
+      '/api/rates/latest': { get: {
+        summary: 'Latest exchange rates',
+        description: 'Each quote includes a timing_recommendation of BUY, HOLD, WAIT, or null when insufficient history is available.',
+        responses: success,
+      } },
       '/api/rates/{currency}': { get: {
         summary: 'Daily reference rate history',
         parameters: [currency, { name: 'days', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 365, default: 30 } }],

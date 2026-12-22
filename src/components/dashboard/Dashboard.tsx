@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ForecastPanel, TimingPanel, TravelPanel } from './AnalysisPanels';
+import { ForecastPanel, TravelPanel } from './AnalysisPanels';
 import HistoryChart from './HistoryChart';
 import LatestRates from './LatestRates';
 import { type Currency, type LatestQuote } from './model';
@@ -31,11 +31,8 @@ export default function Dashboard() {
           <HistoryChart currency={currency} onCurrency={setCurrency} />
         </div>
         <div id="analysis" className="analysis-workspace">
-          <TimingPanel currency={currency} />
-          <div className="analysis-actions">
-            <TravelPanel currency={currency} />
-            <ForecastPanel key={currency} currency={currency} />
-          </div>
+          <TravelPanel currency={currency} />
+          <ForecastPanel key={currency} currency={currency} />
         </div>
       </main>
     </>

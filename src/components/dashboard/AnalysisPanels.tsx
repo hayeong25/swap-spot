@@ -1,13 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import type { Recommendation } from '../../lib/analysis/timing';
 import { dateInSeoul, type Currency, won } from './model';
 import { useRequest } from './request-resource';
 
-type Recommendation = 'BUY' | 'HOLD' | 'WAIT';
-type Timing = {
-  recommendation?: Recommendation;
-};
 type Travel = {
   recommendation?: Recommendation;
   days_remaining?: number;
@@ -22,7 +19,6 @@ type Forecast = {
   }[];
 };
 
-const timingLabels = { BUY: '매수 적기', HOLD: '관망', WAIT: '대기' };
 const travelLabels = { BUY: '지금 환전', HOLD: '조금 더 관망', WAIT: '하락 대기' };
 
 type PanelProps = { currency: Currency };
@@ -33,27 +29,6 @@ function AnalysisHeading({ id, title, currency }: PanelProps & { id: string; tit
       <h2 id={id}>{title}</h2>
       <span id={id + '-currency'} className="analysis-currency" translate="no">{currency}</span>
     </div>
-  );
-}
-
-export function TimingPanel({ currency }: PanelProps) {
-  const result = useRequest<Timing>('/api/rates/timing/' + currency);
-  const data = result?.data;
-  const recommendation = data?.recommendation;
-  return (
-    <section id="timing-section" className="timing-panel" aria-labelledby="timing-heading" aria-describedby="timing-heading-currency">
-      <AnalysisHeading id="timing-heading" title="환전 타이밍 추천" currency={currency} />
-      <div id="timing-result" className="timing-result" aria-live="polite">
-        {!result && <div className="timing-loading">분석 중…</div>}
-        {result?.error && <div className="timing-loading">분석 실패 · {result.error}</div>}
-        {data && !recommendation && <div className="timing-loading">데이터 부족</div>}
-        {data && recommendation && (
-          <div className={'timing-badge ' + recommendation}>
-            <span>{timingLabels[recommendation]}</span>
-          </div>
-        )}
-      </div>
-    </section>
   );
 }
 

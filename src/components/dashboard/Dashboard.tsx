@@ -5,11 +5,14 @@ import { ForecastPanel, TimingPanel, TravelPanel } from './AnalysisPanels';
 import Alerts from './Alerts';
 import HistoryChart from './HistoryChart';
 import LatestRates from './LatestRates';
-import { type Currency } from './model';
-import { useLatestRates } from './use-latest-rates';
+import { type Currency, type LatestQuote } from './model';
+import { createRequestResource, useRequestSnapshot } from './request-resource';
 
 export default function Dashboard() {
-  const { quotes, error } = useLatestRates();
+  const [quoteResource] = useState(() => createRequestResource<LatestQuote[]>('/api/rates/latest', { visibleInterval: 120_000 }));
+  const latest = useRequestSnapshot(quoteResource);
+  const quotes = latest?.data;
+  const error = latest?.error;
   const [timing, setTiming] = useState<Currency>('USD');
   const [travel, setTravel] = useState<Currency>('JPY');
   const [forecast, setForecast] = useState<Currency>('USD');
@@ -41,7 +44,7 @@ export default function Dashboard() {
         <TravelPanel key={travel} currency={travel} onCurrency={setTravel} />
         <ForecastPanel key={forecast} currency={forecast} onCurrency={setForecast} />
         <HistoryChart currency={chart} onCurrency={setChart} />
-        <Alerts currency={alert} onCurrency={setAlert} quotes={quotes} quoteError={error} />
+        <Alerts currency={alert} onCurrency={setAlert} quotes={quoteResource} />
         <footer className="disclaimer">
           <p>본 서비스의 환전 타이밍 추천은 통계적 분석 도구입니다. 환율은 다양한 거시경제적 요인에 의해 변동되며, 과거 데이터가 미래 결과를 보장하지 않습니다.</p>
         </footer>

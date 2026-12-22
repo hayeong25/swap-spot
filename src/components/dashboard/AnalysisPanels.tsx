@@ -2,7 +2,8 @@
 
 import { useState, type ReactNode } from 'react';
 import { CurrencySelect } from './CurrencySelect';
-import { currencies, dateInSeoul, type Currency, useRequest, won } from './model';
+import { currencies, dateInSeoul, type Currency, won } from './model';
+import { useRequest } from './request-resource';
 
 type Recommendation = 'BUY' | 'HOLD' | 'WAIT';
 type Timing = {

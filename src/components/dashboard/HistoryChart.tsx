@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { Chart } from 'chart.js';
 import { CurrencySelect } from './CurrencySelect';
-import { type Currency, useRequest, won } from './model';
+import { type Currency, won } from './model';
+import { useRequest } from './request-resource';
 
-type DailyPoint = { date: string; rate: number };
+type DailyPoint = { date: string; rate: number; source?: string };
 const periods = [[7, '1주'], [30, '1개월'], [90, '3개월']] as const;
 
 export default function HistoryChart({ currency, onCurrency }: {
@@ -16,21 +17,20 @@ export default function HistoryChart({ currency, onCurrency }: {
   const [drawError, setDrawError] = useState(false);
   const data = useRequest<{ rates: DailyPoint[] }>('/api/rates/' + currency + '?days=' + days, true);
   const rates = data?.data?.rates;
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const chart = useRef<Chart<'line'> | null>(null);
   const latest = rates?.at(-1);
+  const hasDemoRates = rates?.some((point) => point.source === 'demo');
 
-  useEffect(() => {
-    if (!canvas.current || !rates?.length) return;
-    const element = canvas.current;
+  const attachChart = useCallback((element: HTMLCanvasElement | null) => {
+    if (!element || !rates?.length) return;
     let active = true;
+    let chart: Chart<'line'> | undefined;
 
     void Promise.all([import('chart.js/auto'), import('chartjs-plugin-zoom')]).then(
       ([chartModule, zoomModule]) => {
         if (!active) return;
         const ChartConstructor = chartModule.default;
         ChartConstructor.register(zoomModule.default);
-        chart.current = new ChartConstructor(element, {
+        chart = new ChartConstructor(element, {
           type: 'line',
           data: {
             labels: rates.map((point) => point.date),
@@ -73,8 +73,7 @@ export default function HistoryChart({ currency, onCurrency }: {
 
     return () => {
       active = false;
-      chart.current?.destroy();
-      chart.current = null;
+      chart?.destroy();
     };
   }, [currency, rates]);
 
@@ -97,11 +96,12 @@ export default function HistoryChart({ currency, onCurrency }: {
         {data?.error && '일별 이력을 불러오지 못했습니다.'}
         {rates?.length === 0 && '선택한 기간의 관측값이 없습니다.'}
         {latest && <>최근 기준일 {latest.date} · {won(latest.rate)}</>}
+        {hasDemoRates && ' · 데모 이력 포함'}
         {drawError && ' 차트를 표시하지 못했습니다.'}
       </div>
       {rates && rates.length > 0 && (
         <div className="chart-container">
-          <canvas id="rateChart" ref={canvas} role="img" aria-label={currency + ' ' + periodsLabel + ' 일별 매매기준율 추이'} />
+          <canvas id="rateChart" ref={attachChart} role="img" aria-label={currency + ' ' + periodsLabel + ' 일별 매매기준율 추이'} />
         </div>
       )}
       {rates && rates.length > 0 && (

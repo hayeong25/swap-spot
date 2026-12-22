@@ -1,8 +1,0 @@
-__pycache__
-*.pyc
-.env
-.git
-*.db
-.pytest_cache
-tests/
-scripts/

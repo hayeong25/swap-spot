@@ -81,16 +81,16 @@ main { margin-block: 1.55rem 2rem; }
 .units-label { color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; letter-spacing: normal; }
 .rates-header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 1.25rem 1rem 0.9rem; }
 .rates-error { margin: 0 1rem 0.75rem; padding: 0.55rem 0.65rem; border-radius: 6px; background: #fcecef; color: #861e2d; font-size: 0.8rem; overflow-wrap: anywhere; }
-.rate-list { display: grid; margin: 0; padding: 0 0.55rem 0.55rem; list-style: none; }
+.rate-list { display: grid; margin: 0; padding: 0 0.55rem 0.8rem; list-style: none; }
 .rate-row { min-width: 0; border-bottom: 1px solid #e4ebf2; }
 .currency-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
-  min-height: 46px;
+  min-height: 49px;
   width: 100%;
-  padding: 0.4rem 0.55rem;
+  padding: 0.5rem 0.55rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -150,7 +150,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .chart-rate { color: #f6fffc; font-size: clamp(1.5rem, 4.3vw, 2.7rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .chart-demo { color: #f6dda7; }
 .chart-container { position: relative; flex: 1; min-height: 16.5rem; margin-top: 0.85rem; }
-.chart-container canvas { max-width: 100%; }
+.chart-container canvas { position: absolute; inset: 0; max-width: 100%; }
 
 .analysis-card-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
 .analysis-card-heading h2 { min-width: 0; }
@@ -207,10 +207,15 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 }
 
 @media (min-width: 900px) {
+  body:has(> #dashboard) { display: flex; flex-direction: column; min-height: 100dvh; }
   .header-content { min-height: 3.25rem; }
-  main { margin-block: 0.75rem; }
+  main { margin-block: 0.75rem 0.45rem; }
+  #dashboard { display: flex; flex: 1; flex-direction: column; }
+  .market-workspace { flex: 1; }
+  .rate-table-wrap { display: flex; flex-direction: column; }
   .rates-header { padding-block: 0.75rem 0.55rem; }
-  .currency-button { min-height: clamp(33px, calc(5dvh - 6px), 40px); padding-block: 0.25rem; }
+  .rate-list { flex: 1; grid-auto-rows: minmax(min-content, 1fr); }
+  .currency-button { height: 100%; min-height: 32px; padding-block: 0.35rem; }
   .chart-section { padding: 0.9rem; }
   .chart-header { margin-bottom: 0.65rem; }
   .chart-stage { min-height: 18.5rem; padding-block: 0.75rem; }
@@ -221,8 +226,10 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .analysis-workspace { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .analysis-actions { display: contents; }
   .forecast-section .period-btn { min-height: 36px; }
-  .forecast-explanation { margin-block: 0.4rem 0.35rem; }
-  .forecast-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+  #forecast-result { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.45rem; }
+  .forecast-loading { grid-column: 1 / -1; }
+  .forecast-explanation { margin: 0; }
+  .forecast-targets { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
   .target-row {
     grid-column: auto;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -242,9 +249,9 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 
 @media (min-width: 900px) and (max-height: 760px) {
   .header-content { min-height: 3rem; }
-  main { margin-block: 0.55rem; }
+  main { margin-block: 0.4rem 0.2rem; }
   .rates-header { padding-block: 0.65rem 0.4rem; }
-  .currency-button { min-height: clamp(31px, calc(5dvh - 4px), 34px); padding-block: 0.2rem; }
+  .currency-button { min-height: 30px; padding-block: 0.3rem; }
   .chart-stage { min-height: 16rem; }
   .chart-container { min-height: 11.5rem; }
   .analysis-workspace { margin-top: 0.65rem; }
@@ -252,13 +259,13 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 }
 
 @media (min-width: 900px) and (max-height: 700px) {
-  .currency-button { min-height: clamp(28px, calc(5dvh - 4.5px), 30px); padding-block: 0.15rem; }
+  main { margin-block: 0.25rem 0.15rem; }
+  .currency-button { min-height: 26px; padding-block: 0.2rem; }
   .chart-stage { min-height: 15rem; }
   .chart-container { min-height: 10.5rem; }
   .analysis-workspace section { padding-block: 0.65rem; }
   .analysis-card-heading { margin-bottom: 0.6rem; }
   .forecast-section .analysis-card-heading { margin-bottom: 0.4rem; }
-  .forecast-explanation { margin-block: 0.3rem; }
   .target-row { padding-block: 0.15rem; }
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { Chart } from 'chart.js';
 import { CurrencySelect } from './CurrencySelect';
 import { type Currency, won } from './model';
@@ -19,7 +19,6 @@ export default function HistoryChart({ currency, onCurrency }: {
   const rates = data?.data?.rates;
   const latest = rates?.at(-1);
   const hasDemoRates = rates?.some((point) => point.source === 'demo');
-  const chartInstance = useRef<Chart<'line'> | null>(null);
 
   const attachChart = useCallback((element: HTMLCanvasElement | null) => {
     if (!element || !rates?.length) return;
@@ -28,11 +27,10 @@ export default function HistoryChart({ currency, onCurrency }: {
 
     const fontFamily = getComputedStyle(element).fontFamily;
     const fontReady = document.fonts.load('12px ' + fontFamily, '0123456789.,-원일별 매매기준율').catch(() => []);
-    void Promise.all([import('chart.js/auto'), import('chartjs-plugin-zoom'), fontReady]).then(
-      ([chartModule, zoomModule]) => {
+    void Promise.all([import('chart.js/auto'), fontReady]).then(
+      ([chartModule]) => {
         if (!active) return;
         const ChartConstructor = chartModule.default;
-        ChartConstructor.register(zoomModule.default);
         chart = new ChartConstructor(element, {
           type: 'line',
           data: {
@@ -79,21 +77,15 @@ export default function HistoryChart({ currency, onCurrency }: {
                 bodyFont: { family: fontFamily },
                 callbacks: { label: (context) => '일별 매매기준율: ' + won(context.parsed.y) },
               },
-              zoom: {
-                zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'x' },
-                pan: { enabled: true, mode: 'x' },
-              },
             },
           },
         });
-        chartInstance.current = chart;
         setDrawError(false);
       },
     ).catch(() => { if (active) setDrawError(true); });
 
     return () => {
       active = false;
-      if (chartInstance.current === chart) chartInstance.current = null;
       chart?.destroy();
     };
   }, [rates]);
@@ -117,7 +109,7 @@ export default function HistoryChart({ currency, onCurrency }: {
           {latest && (
             <>
               <strong className="chart-rate">{won(latest.rate)}</strong>
-              <span>최근 기준일 {latest.date}{currency === 'JPY' && ' · 100엔당'}</span>
+              {currency === 'JPY' && <span>100엔당</span>}
             </>
           )}
           {hasDemoRates && <span className="chart-demo">데모 이력 포함</span>}
@@ -133,25 +125,13 @@ export default function HistoryChart({ currency, onCurrency }: {
         )}
       </div>
       {rates && rates.length > 0 && (
-        <div className="chart-tools">
-          <details className="chart-values">
-            <summary>일별 값 보기</summary>
-            <table>
-              <thead><tr><th scope="col">기준일</th><th scope="col">매매기준율{currency === 'JPY' ? ' (100엔당)' : ''}</th></tr></thead>
-              <tbody>{rates.map((point) => <tr key={point.date}><td>{point.date}</td><td>{won(point.rate)}</td></tr>)}</tbody>
-            </table>
-          </details>
-          <details className="chart-navigation">
-            <summary>차트 도구</summary>
-            <div className="zoom-controls" role="group" aria-label="차트 탐색 도구">
-              <button type="button" aria-label="차트 왼쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: 80, y: 0 })}>‹</button>
-              <button type="button" aria-label="차트 오른쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: -80, y: 0 })}>›</button>
-              <button type="button" aria-label="차트 축소" onClick={() => chartInstance.current?.zoom({ x: 0.8, y: 1 })}>−</button>
-              <button type="button" aria-label="차트 확대" onClick={() => chartInstance.current?.zoom({ x: 1.2, y: 1 })}>+</button>
-              <button type="button" onClick={() => chartInstance.current?.resetZoom('none')}>초기화</button>
-            </div>
-          </details>
-        </div>
+        <details className="chart-values">
+          <summary>일별 값 보기</summary>
+          <table>
+            <thead><tr><th scope="col">기준일</th><th scope="col">매매기준율{currency === 'JPY' ? ' (100엔당)' : ''}</th></tr></thead>
+            <tbody>{rates.map((point) => <tr key={point.date}><td>{point.date}</td><td>{won(point.rate)}</td></tr>)}</tbody>
+          </table>
+        </details>
       )}
     </section>
   );

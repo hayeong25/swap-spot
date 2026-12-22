@@ -1,19 +1,7 @@
-import { currencies, currencyCodes, type Currency, type LatestQuote, seoulTime, won } from './model';
-
-const sourceNames: Record<string, string> = {
-  hanabank: '하나은행', koreaexim: '수출입은행', ecos: '한국은행 ECOS', demo: '데모',
-};
-
-function quoteDetails(quote: LatestQuote) {
-  const source = sourceNames[quote.source] || quote.source;
-  if (quote.quality === 'daily') return source + ' · ' + quote.rate_date;
-  if (quote.quality === 'delayed') return source + ' · 수집 ' + seoulTime(quote.updated_at);
-  return quote.quote_at ? source + ' · ' + seoulTime(quote.quote_at) + ' 고시' : source + ' · 고시 시각 미확인';
-}
+import { currencies, currencyCodes, type Currency, type LatestQuote, won } from './model';
 
 function quoteFlag(quote?: LatestQuote) {
   if (quote?.source === 'demo') return '데모';
-  if (quote?.quality === 'daily') return '일별';
   if (quote?.quality === 'delayed') return '지연';
   if (quote?.quality === 'unverified') return '미확인';
 }
@@ -25,7 +13,6 @@ export default function LatestRates({ quotes, error, selectedCurrency, onCurrenc
   onCurrency: (code: Currency) => void;
 }) {
   const byCurrency = new Map(quotes?.map((quote) => [quote.currency_code, quote]));
-  const selectedQuote = byCurrency.get(selectedCurrency);
   const loading = !quotes && !error;
 
   return (
@@ -48,7 +35,7 @@ export default function LatestRates({ quotes, error, selectedCurrency, onCurrenc
                 className="currency-button"
                 onClick={() => onCurrency(code)}
                 aria-label={code + ' ' + currencies[code].name + ' 선택'}
-                aria-describedby={'rate-' + code + (currencies[code].unit === 100 ? ' yen-unit' : '') + (selected && selectedQuote ? ' selected-quote' : '')}
+                aria-describedby={'rate-' + code + (currencies[code].unit === 100 ? ' yen-unit' : '')}
                 aria-pressed={selected}
               >
                 <span className="rate-identity">
@@ -65,10 +52,6 @@ export default function LatestRates({ quotes, error, selectedCurrency, onCurrenc
           );
         })}
       </ul>
-      <p id="selected-quote" className="selected-quote">
-        <strong translate="no">{selectedCurrency}</strong>
-        <span>{selectedQuote ? quoteDetails(selectedQuote) : loading ? '불러오는 중…' : '환율 없음'}</span>
-      </p>
     </section>
   );
 }

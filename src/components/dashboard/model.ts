@@ -33,21 +33,12 @@ const numberFormat = new Intl.NumberFormat('ko-KR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
-const seoulDateTime = new Intl.DateTimeFormat('ko-KR', {
-  month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Seoul',
-});
 const seoulDate = new Intl.DateTimeFormat('sv-SE', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Seoul',
 });
 
 export function won(rate?: number | null) {
   return rate == null || !Number.isFinite(rate) ? '—' : numberFormat.format(rate) + '원';
-}
-
-export function seoulTime(value: string | null) {
-  if (!value) return '확인 불가';
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '확인 불가' : seoulDateTime.format(date);
 }
 
 export function dateInSeoul(daysFromToday = 0) {

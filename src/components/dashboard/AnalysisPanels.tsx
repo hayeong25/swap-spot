@@ -119,35 +119,38 @@ export function ForecastPanel({ currency }: PanelProps) {
 
   return (
     <section className="forecast-section" aria-labelledby="forecast-heading" aria-describedby="forecast-heading-currency">
-      <AnalysisHeading id="forecast-heading" title="환율 하락 확률 예측" currency={currency} />
+      <AnalysisHeading id="forecast-heading" title="환율이 이 가격까지 내려갈까?" currency={currency} />
       <button id="forecast-btn" type="button" disabled={Boolean(path && !result)}
-        onClick={() => setVersion((previous) => previous + 1)}>확률 분석</button>
+        onClick={() => setVersion((previous) => previous + 1)}>확률 보기</button>
       <div id="forecast-result" aria-live="polite">
-        {path && !result && <div className="forecast-loading">시뮬레이션 실행 중…</div>}
+        {path && !result && <div className="forecast-loading">확률을 계산하는 중…</div>}
         {(result?.error || data?.error) && <div className="forecast-loading">{data?.error ?? result?.error}</div>}
         {data && !data.error && horizon && (
           <div className="forecast-horizon-card">
-            <div className="forecast-meta">
-              <p>목표 환율 이하 도달 확률{currency === 'JPY' && ' (100엔당)'}</p>
-              <div className="period-buttons" role="group" aria-label="예측 기간">
-                {data.horizons.map((item) => (
-                  <button type="button" className={'period-btn' + (item.weeks === horizon.weeks ? ' active' : '')}
-                    aria-pressed={item.weeks === horizon.weeks} key={item.weeks} onClick={() => setWeeks(item.weeks)}>
-                    {item.weeks}주
-                  </button>
-                ))}
-              </div>
+            <div className="period-buttons" role="group" aria-label="예측 기간">
+              {data.horizons.map((item) => (
+                <button type="button" className={'period-btn' + (item.weeks === horizon.weeks ? ' active' : '')}
+                  aria-pressed={item.weeks === horizon.weeks} key={item.weeks} onClick={() => setWeeks(item.weeks)}>
+                  {item.weeks}주
+                </button>
+              ))}
             </div>
-            {horizon.targets.map((target) => {
-              const probability = Math.max(0, Math.min(100, Math.round(target.probability * 100)));
-              return (
-                <div className="target-row" key={target.rate}>
-                  <span>{target.label}</span>
-                  <div className="target-bar-wrap" aria-hidden="true"><div className="target-bar" style={{ width: probability + '%' }} /></div>
-                  <strong className="target-prob">{probability}%</strong>
-                </div>
-              );
-            })}
+            <p id="forecast-explanation" className="forecast-explanation">
+              앞으로 <strong>{horizon.weeks}주 안에 한 번이라도</strong> 도달할 확률
+              {currency === 'JPY' && <> <span className="forecast-unit">(100엔당)</span></>}
+            </p>
+            <ul className="forecast-targets" aria-describedby="forecast-explanation">
+              {horizon.targets.map((target) => {
+                const probability = Math.max(0, Math.min(100, Math.round(target.probability * 100)));
+                return (
+                  <li className="target-row" key={target.rate}>
+                    <span>{target.label} 이하</span>
+                    <span className="target-bar-wrap" aria-hidden="true"><span className="target-bar" style={{ width: probability + '%' }} /></span>
+                    <strong className="target-prob">{probability}%</strong>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
       </div>

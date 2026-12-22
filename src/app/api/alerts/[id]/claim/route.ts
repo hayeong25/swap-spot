@@ -1,5 +1,5 @@
-import { requireAlertOwner } from '@/lib/alert-session';
-import { meetsCondition } from '@/lib/rates/alert-rules';
+import { requireAlertOwner } from '@/lib/alerts/session';
+import { meetsCondition } from '@/lib/alerts/rules';
 import { jsonBody, requireSameOrigin, respond, validationError } from '@/lib/http';
 import { getLatestQuotes } from '@/lib/rates/latest';
 import { claimAlert } from '@/lib/storage/alerts';

@@ -1,6 +1,6 @@
-import { computeForecast } from '@/lib/rates/forecast';
+import { computeForecast } from '@/lib/analysis/forecast';
 import { parseCurrency, respond } from '@/lib/http';
-import { getAnalysisInput } from '@/lib/rates/analysis-input';
+import { getAnalysisInput } from '@/lib/analysis/input';
 import { isCurrencyCode } from '@/lib/rates/contracts';
 import { readCache, shareInFlight, writeCache } from '@/lib/storage/cache';
 

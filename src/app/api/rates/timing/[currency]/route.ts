@@ -1,6 +1,6 @@
-import { computeTiming } from '@/lib/rates/timing';
+import { computeTiming } from '@/lib/analysis/timing';
 import { parseCurrency, respond } from '@/lib/http';
-import { getAnalysisInput } from '@/lib/rates/analysis-input';
+import { getAnalysisInput } from '@/lib/analysis/input';
 
 export async function GET(_request: Request, context: { params: Promise<{ currency: string }> }) {
   return respond(async () => {

@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
-import { round } from '../src/lib/rates/math';
-import { computeTiming } from '../src/lib/rates/timing';
-import { computeTravelTiming } from '../src/lib/rates/travel';
-import { computeForecast } from '../src/lib/rates/forecast';
+import { round } from '../src/lib/analysis/math';
+import { computeTiming } from '../src/lib/analysis/timing';
+import { computeTravelTiming } from '../src/lib/analysis/travel';
+import { computeForecast } from '../src/lib/analysis/forecast';
 
 const now = new Date('2026-12-21T15:05:00Z');
 const flatRates = () => Array<number>(20).fill(100);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { meetsCondition, mayTrigger } from '../src/lib/rates/alert-rules';
+import { meetsCondition, mayTrigger } from '../src/lib/alerts/rules';
 
 describe('browser alert conditions', () => {
   it('uses inclusive thresholds and absolute prior-day movement', () => {

@@ -1,4 +1,4 @@
-import { requireAlertOwner } from '@/lib/alert-session';
+import { requireAlertOwner } from '@/lib/alerts/session';
 import { HttpError, requireSameOrigin, respond, validationError } from '@/lib/http';
 import { deleteAlert } from '@/lib/storage/alerts';
 

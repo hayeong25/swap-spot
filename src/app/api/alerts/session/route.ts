@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { alertCookie, startAlertSession } from '@/lib/alert-session';
+import { alertCookie, startAlertSession } from '@/lib/alerts/session';
 import { jsonBody, requireSameOrigin, respond } from '@/lib/http';
 
 export async function POST(request: Request) {

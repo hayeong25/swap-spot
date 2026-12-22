@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { currencyCodes } from '../rates/contracts';
-import { mayTrigger } from '../rates/alert-rules';
+import { mayTrigger } from '../alerts/rules';
 import { jsonStore, updateJson } from './blob';
 
 const key = 'alerts/v1.json';

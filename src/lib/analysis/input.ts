@@ -1,6 +1,6 @@
 import { getHistory, selectDailyRates } from '../storage/history';
-import { businessDate } from './contracts';
-import { getLatestQuotes } from './latest';
+import { businessDate } from '../rates/contracts';
+import { getLatestQuotes } from '../rates/latest';
 
 export async function getAnalysisInput(currency: string, now: Date) {
   const [history, latest] = await Promise.all([getHistory(), getLatestQuotes(now)]);

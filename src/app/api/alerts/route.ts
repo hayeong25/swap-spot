@@ -1,4 +1,4 @@
-import { requireAlertOwner } from '@/lib/alert-session';
+import { requireAlertOwner } from '@/lib/alerts/session';
 import { jsonBody, requireSameOrigin, respond } from '@/lib/http';
 import { alertInputSchema, createAlert, listAlerts } from '@/lib/storage/alerts';
 

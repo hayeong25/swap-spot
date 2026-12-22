@@ -1,6 +1,6 @@
 import { jwtVerify, SignJWT } from 'jose';
 import { cookies } from 'next/headers';
-import { HttpError, secretEquals } from './http';
+import { HttpError, secretEquals } from '../http';
 
 export const alertCookie = 'swap_spot_alert_owner';
 const issuer = 'swap-spot';

@@ -155,12 +155,8 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .chart-container { position: relative; flex: 1; min-height: 16.5rem; margin-top: 0.85rem; }
 .chart-container canvas { max-width: 100%; }
 
-.chart-values { margin-top: 0.55rem; color: var(--text-secondary); font-size: 0.82rem; }
-:is(.chart-values, .analysis-details) summary { width: fit-content; min-height: 44px; padding: 0.7rem 0.35rem; color: var(--accent-dark); font-size: 0.84rem; cursor: pointer; }
-:is(.chart-values, .analysis-details) summary:hover { text-decoration: underline; }
-.chart-values table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.chart-values td, .chart-values th { padding: 0.35rem; border-bottom: 1px solid var(--border); text-align: start; }
-.chart-values :is(td, th):last-child { text-align: end; }
+.analysis-details summary { width: fit-content; min-height: 44px; padding: 0.7rem 0.35rem; color: var(--accent-dark); font-size: 0.84rem; cursor: pointer; }
+.analysis-details summary:hover { text-decoration: underline; }
 .timing-panel h2, .travel-planner h2, .forecast-section h2 { margin-bottom: 0.9rem; }
 .timing-result { margin-top: 1rem; }
 .timing-badge, .travel-badge {

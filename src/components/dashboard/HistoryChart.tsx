@@ -124,15 +124,6 @@ export default function HistoryChart({ currency, onCurrency }: {
           </div>
         )}
       </div>
-      {rates && rates.length > 0 && (
-        <details className="chart-values">
-          <summary>일별 값 보기</summary>
-          <table>
-            <thead><tr><th scope="col">기준일</th><th scope="col">매매기준율{currency === 'JPY' ? ' (100엔당)' : ''}</th></tr></thead>
-            <tbody>{rates.map((point) => <tr key={point.date}><td>{point.date}</td><td>{won(point.rate)}</td></tr>)}</tbody>
-          </table>
-        </details>
-      )}
     </section>
   );
 }

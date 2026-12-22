@@ -25,14 +25,14 @@ export default function Dashboard() {
           </div>
         </div>
       </header>
-      <main id="dashboard" tabIndex={-1}>
-        <div id="market" className="market-workspace">
-          <LatestRates quotes={quotes} error={error} selectedCurrency={currency} onCurrency={setCurrency} />
+      <main id="dashboard" className="dashboard-workspace" tabIndex={-1}>
+        <LatestRates quotes={quotes} error={error} selectedCurrency={currency} onCurrency={setCurrency} />
+        <div className="dashboard-content">
           <HistoryChart currency={currency} onCurrency={setCurrency} />
-        </div>
-        <div id="analysis" className="analysis-workspace">
-          <TravelPanel currency={currency} />
-          <ForecastPanel key={currency} currency={currency} />
+          <div id="analysis" className="analysis-workspace">
+            <TravelPanel currency={currency} />
+            <ForecastPanel key={currency} currency={currency} />
+          </div>
         </div>
       </main>
     </>

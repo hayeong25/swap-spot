@@ -1,7 +1,7 @@
 import { respond } from '@/lib/http';
-import { getLatestQuotes } from '@/lib/rates/latest';
+import { getLatestQuotesWithTiming } from '@/lib/analysis/input';
 
 export const dynamic = 'force-dynamic';
 export async function GET() {
-  return respond(() => getLatestQuotes());
+  return respond(() => getLatestQuotesWithTiming());
 }

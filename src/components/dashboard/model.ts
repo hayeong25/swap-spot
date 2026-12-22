@@ -1,5 +1,6 @@
 export { currencies, currencyCodes } from '../../lib/rates/contracts';
 import type { CurrencyCode } from '../../lib/rates/contracts';
+import type { Recommendation } from '../../lib/analysis/timing';
 export type Currency = CurrencyCode;
 
 export type LatestQuote = {
@@ -11,6 +12,7 @@ export type LatestQuote = {
   quote_at?: string | null;
   previous_daily_rate?: number;
   quality?: 'live' | 'delayed' | 'daily' | 'unverified';
+  timing_recommendation?: Recommendation | null;
 };
 
 export class HttpError extends Error {

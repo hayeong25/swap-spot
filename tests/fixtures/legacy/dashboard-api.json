@@ -1,0 +1,198 @@
+{
+  "latest": [
+    {
+      "currency_code": "USD",
+      "currency_name": "미국 달러",
+      "base_currency": "KRW",
+      "rate": 1400,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "EUR",
+      "currency_name": "유로",
+      "base_currency": "KRW",
+      "rate": 1330,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "JPY",
+      "currency_name": "일본 엔",
+      "base_currency": "KRW",
+      "rate": 1260,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "GBP",
+      "currency_name": "영국 파운드",
+      "base_currency": "KRW",
+      "rate": 1190,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "CNH",
+      "currency_name": "중국 위안",
+      "base_currency": "KRW",
+      "rate": 1120,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "CHF",
+      "currency_name": "스위스 프랑",
+      "base_currency": "KRW",
+      "rate": 1050,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "CAD",
+      "currency_name": "캐나다 달러",
+      "base_currency": "KRW",
+      "rate": 980,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "AUD",
+      "currency_name": "호주 달러",
+      "base_currency": "KRW",
+      "rate": 910,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "HKD",
+      "currency_name": "홍콩 달러",
+      "base_currency": "KRW",
+      "rate": 840,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "SGD",
+      "currency_name": "싱가포르 달러",
+      "base_currency": "KRW",
+      "rate": 770,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    },
+    {
+      "currency_code": "THB",
+      "currency_name": "태국 바트",
+      "base_currency": "KRW",
+      "rate": 700,
+      "source": "koreaexim",
+      "cash_buy_rate": null,
+      "cash_sell_rate": null,
+      "tt_buy_rate": null,
+      "tt_sell_rate": null,
+      "spread": null,
+      "updated_at": "2026-12-21T11:05:00+09:00"
+    }
+  ],
+  "history": {
+    "currency_code": "USD",
+    "period_days": 7,
+    "rates": [
+      {
+        "date": "2026-12-16",
+        "rate": 1400,
+        "source": "koreaexim",
+        "tt_buy_rate": null,
+        "tt_sell_rate": null,
+        "spread": null
+      },
+      {
+        "date": "2026-12-17",
+        "rate": 1405,
+        "source": "koreaexim",
+        "tt_buy_rate": null,
+        "tt_sell_rate": null,
+        "spread": null
+      },
+      {
+        "date": "2026-12-18",
+        "rate": 1410,
+        "source": "koreaexim",
+        "tt_buy_rate": null,
+        "tt_sell_rate": null,
+        "spread": null
+      },
+      {
+        "date": "2026-12-21",
+        "rate": 1415,
+        "source": "koreaexim",
+        "tt_buy_rate": null,
+        "tt_sell_rate": null,
+        "spread": null
+      }
+    ]
+  },
+  "timing": {
+    "recommendation": "HOLD",
+    "confidence": 0.66,
+    "current_rate": 1400,
+    "percentile_90d": 42.5,
+    "ma_short": 1399,
+    "ma_long": 1401,
+    "signals": {
+      "moving_average": "HOLD",
+      "percentile": "HOLD",
+      "bollinger": "BUY"
+    }
+  }
+}

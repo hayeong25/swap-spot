@@ -1,0 +1,38 @@
+{
+  "baselineCommit": "59f1c761a76e6b78939171148161afdbcf6e4223",
+  "heading": "Swap Spot",
+  "headings": [
+    "환전 타이밍 추천",
+    "내 여행, 최적의 환율",
+    "환율 하락 확률 예측",
+    "환율 추이",
+    "환율 알림 설정"
+  ],
+  "periods": [
+    {
+      "days": 7,
+      "label": "1주"
+    },
+    {
+      "days": 30,
+      "label": "1개월"
+    },
+    {
+      "days": 90,
+      "label": "3개월"
+    }
+  ],
+  "currencies": [
+    "USD",
+    "EUR",
+    "JPY",
+    "GBP",
+    "CNH",
+    "CHF",
+    "CAD",
+    "AUD",
+    "HKD",
+    "SGD",
+    "THB"
+  ]
+}

@@ -1,259 +1,91 @@
 # Swap Spot
 
-> 실시간 환율 모니터 & 환전 타이밍 추천 대시보드
+Swap Spot은 11개 통화의 원화 환율, 환전 타이밍, 여행 환전 전략과 확률 예측을 보여주는 개인용 대시보드입니다.
+Next.js App Router와 TypeScript로 구현했으며, 배포 대상은 Vercel Hobby입니다.
 
-**Live:** https://swap-spot-jwis.onrender.com
+## 환율 카드와 일별 차트
 
-해외여행, 직구, 송금 시 **최적의 환전 시점**을 파악하기 위한 실시간 환율 모니터링 서비스입니다.
+- **최신 환율 카드**는 화면을 처음 열거나 다시 볼 때 조회하고, 탭이 보이는 동안 2분 간격으로 갱신합니다.
+- 하나은행 고시값은 원천 고시 시각과 서버 수집 시각을 구분해 표시합니다.
+- 하나은행에 없는 통화는 수출입은행의 최근 일별 값을 표시합니다.
+- 하나은행의 CNY와 대시보드의 CNH는 구분합니다.
+- **1주·1개월·3개월 차트**는 수출입은행의 일별 매매기준율을 거래일별로 표시합니다.
+- 수집 예약은 한국시간 매일 오전 9시이며, Hobby에서는 15분 실행 변동이나 추가 지연이 있을 수 있습니다.
+- 직전 날짜부터 최근 7일간 누락된 거래일을 확인합니다.
+- 카드 조회는 장중 값을 일별 이력에 추가하지 않습니다.
 
-![Swap Spot Dashboard](static/images/dashboard.png)
+## 로컬 실행
 
----
-
-## Features
-
-### 실시간 환율 테이블
-- 11개 주요 통화(USD, EUR, JPY, GBP, CNH, CHF, CAD, AUD, HKD, SGD, THB) 매매기준율 표시
-- WebSocket 기반 실시간 업데이트 (새로고침 불필요)
-- 2단 레이아웃으로 한눈에 비교
-- 통화 클릭 시 차트/타이밍/예측/알림 섹션 연동 선택
-
-### 환전 타이밍 추천 (3-Signal)
-| Signal | Method | Logic |
-|--------|--------|-------|
-| 이동평균 | 5일 vs 20일 MA 교차 | 단기 MA < 장기 MA × 0.998 → WAIT |
-| 백분위 | 90일 분포 내 현재 위치 | 하위 25% → BUY |
-| 볼린저 밴드 | 20일 MA ± 2σ | 하단 터치 → BUY |
-
-3개 시그널 투표 → **BUY** / **HOLD** / **WAIT** 추천 + 신뢰도 제공
-
-### 여행 환전 플래너
-- 여행지 + 출발일 입력 → D-day 기반 환전 전략 분석
-- 남은 기간에 따른 **긴급도 자동 조정** (여유 → 주의 → 긴급 → 즉시)
-- **목표 환율** 제시 (HOLD/WAIT 시 얼마에 환전하면 좋을지)
-- 분할 환전 비율 추천
-- 긴급도별 맞춤형 메시지 및 전략 팁 제공
-
-### 환율 하락 확률 예측
-- **Monte Carlo 시뮬레이션** (Historical Block Bootstrap, 5,000회)
-- 1주 / 2주 / 3주 단위 실제 날짜 범위로 예측
-- 변동성 기반 **동적 목표가** 자동 산출 (0.15σ ~ 1.0σ)
-- 목표가별 하락 확률을 시각적 바 차트로 표시
-- 예측 분포 백분위(p5/p25/p50/p75/p95) 및 연간 변동성 제공
-- 5분 캐시로 빠른 응답
-
-### 환율 추이 차트
-- Chart.js 기반 인터랙티브 차트 (1주 / 1개월 / 3개월)
-- 마우스 휠 줌, 드래그 팬 지원
-- 소스 우선순위 기반 일별 최적 데이터 표시
-
-### 환율 알림
-- 목표 환율 도달 시 브라우저 + Telegram 알림
-- 조건: 이하 / 이상 / 변동률(%)
-- 60분 쿨다운으로 중복 발송 방지
-- Telegram 전송 실패 시 지수 백오프 재시도 (최대 3회)
-
----
-
-## Tech Stack
-
-| Layer | Tech | Why |
-|-------|------|-----|
-| Backend | FastAPI (Python 3.11+) | Async native, WebSocket 내장 |
-| HTTP Client | httpx (async) | 비동기 다중 소스 동시 호출 |
-| Scraping | BeautifulSoup4 + lxml | 하나은행 페이지 파싱 |
-| Scheduler | APScheduler | 인프로세스 주기적 데이터 수집 |
-| Database | SQLite (aiosqlite) / PostgreSQL (asyncpg) | 개발 무설정, 프로덕션 확장 |
-| ORM | SQLAlchemy 2.0 (async) | 타입 안전한 DB 접근 |
-| Validation | Pydantic v2 + pydantic-settings | 스키마 검증 + 환경변수 관리 |
-| Forecast | Monte Carlo (stdlib) | Block Bootstrap 확률 예측 |
-| Frontend | Vanilla HTML/CSS/JS | 빌드 불필요, 즉시 배포 |
-| Chart | Chart.js + Zoom Plugin | 인터랙티브 시계열 차트 |
-| Realtime | WebSocket | 브라우저에 즉시 push |
-| Deploy | Render | Web + PostgreSQL 무료 티어 |
-
----
-
-## Data Sources
-
-| Source | Type | Schedule | Coverage |
-|--------|------|----------|----------|
-| **한국수출입은행 API** | 공식 환율 (매매기준율, TTB/TTS) | 매일 11:05 KST | 23개 통화 |
-| **한국은행 ECOS API** | 과거 데이터 보강 | 매일 18:00 KST | 주요 5개 통화 (USD, EUR, JPY, GBP, CNH) |
-| **하나은행 스크래핑** | 장중 실시간 (현찰/송금 환율 포함) | 영업시간(09:00~15:30) 중 2분 간격 | 10개 통화 |
-
-소스 우선순위: koreaexim > hanabank > ecos > demo
-
----
-
-## Getting Started
-
-### 1. Clone & Install
+Node.js 24.x가 필요합니다.
 
 ```bash
-git clone https://github.com/hayeong25/Swap-Spot.git
-cd Swap-Spot
-pip install -e .
+npm ci
+npm run dev
 ```
 
-### 2. API Key 설정
+기본 주소는 `http://localhost:3000`입니다.
+PowerShell에서 스크립트 실행 정책이 npm을 막으면 `npm.cmd`를 사용하세요.
+
+1. `.env.example`을 `.env.local`로 복사하고 필요한 환경변수를 설정합니다.
+2. 실제 이력을 쓰려면 `KOREAEXIM_API_KEY`를 설정하고 `npm run backfill -- 90`을 실행합니다.
+3. API 키 없이 차트와 분석을 체험하려면 `npm run seed:demo`를 실행합니다.
+
+로컬 이력과 알림은 기본적으로 `.data/`에 저장합니다.
+데모 이력은 지역 저장소에만 작성되며 화면에서 데모로 표시됩니다.
+암호화 키나 서비스 토큰은 브라우저 공개 환경변수로 설정하지 마세요.
+
+## 기존 데이터 이관
+
+먼저 기존 데이터베이스를 별도 위치에 백업합니다.
+이관 명령은 기본적으로 읽기 전용 검사이며, `--apply`를 지정해야 대상 저장소에 씁니다.
 
 ```bash
-cp .env.example .env
+npm run migrate -- path-to-backup.sqlite
+npm run migrate -- path-to-backup.sqlite --apply
+npm run backfill -- 365
 ```
 
-`.env` 파일에 API 키 입력:
-```env
-KOREAEXIM_API_KEY=your_key_here    # https://www.koreaexim.go.kr/ir/HPHKIR020M01?apino=2
-ECOS_API_KEY=your_key_here         # https://ecos.bok.or.kr/api
-```
+PostgreSQL의 경우 읽기 전용 접속 문자열을 `LEGACY_DATABASE_URL`에 설정하고 `npm run migrate -- --postgres`로 검사한 뒤 `--apply`를 추가합니다.
+`rates`와 `alerts` 배열을 담은 JSON 내보내기 파일도 사용할 수 있습니다.
+수출입은행 매매기준율만 차트 이력에 이관하며, 기존 장중값이나 데모값을 정식 이력에 넣지 않습니다.
+기존 프로그램에서 CNY로부터 변환됐을 수 있는 CNH 행은 별도 집계하고 수출입은행의 명시적 CNH 행으로 다시 채웁니다.
+90일 이상을 요청한 백필은 초기 화면에 필요한 11개 통화의 데이터가 충분히 채워졌는지 검사하고, 부족하면 통화별 결과와 오류 상태를 반환합니다.
+알림은 기존 ID와 활성 상태를 보존합니다.
+날짜·통화별 이력과 알림 ID는 같은 이관을 다시 실행해도 중복되지 않습니다.
 
-선택 설정:
-```env
-TELEGRAM_BOT_TOKEN=                # 텔레그램 알림용 봇 토큰
-TELEGRAM_CHAT_ID=                  # 텔레그램 채팅 ID
-DATABASE_URL=postgresql://...      # PostgreSQL 사용 시 (기본: SQLite)
-ENV=production                     # production 시 로그 WARNING, SSL 검증 활성화
-```
+## Vercel Hobby 배포
 
-### 3. 히스토리 데이터 시드
+1. Vercel Hobby 프로젝트에 Next.js를 연결하고 Node.js 24.x를 사용합니다.
+2. 미리보기와 운영에 별도의 비공개 Vercel Blob Store를 연결합니다.
+3. `KOREAEXIM_API_KEY`와 `CRON_SECRET`을 등록합니다. 기존 소유자 전용 알림 API를 사용하는 환경에는 `ALERT_OWNER_TOKEN`도 설정합니다.
+4. ECOS 연결 상태 확인이 필요하면 `ECOS_API_KEY`도 등록합니다.
+5. 첫 공개 전에 대상 저장소를 확인한 뒤 기존 이력을 이관하거나 최근 90일 이상을 적재합니다.
+6. 운영 프로젝트의 Schedules 실행 내역에서 `daily-rates`의 첫 적재 결과와 마지막 거래일을 확인합니다.
 
-**실제 데이터** (수출입은행 API 키 필요):
-```bash
-python scripts/seed_real_history.py
-```
-> 수출입은행 API에서 90일간 실제 환율 데이터를 가져와 DB에 저장합니다.
+Blob 연결 시 Vercel 통합의 자격 증명을 사용합니다.
+로컬에서 대상 Blob을 직접 적재할 때만 해당 저장소의 `BLOB_READ_WRITE_TOKEN`을 설정하고 작업 후 로컬 환경에서 제거합니다.
+예약 경로는 Vercel이 보낸 `Authorization: Bearer` 헤더를 `CRON_SECRET`과 비교합니다.
+별도 승인 후 CLI로 배포하는 경우 첫 배포 대상을 확인하고 `vercel deploy --prod --skip-domain`으로 만든 배포를 검증한 다음 승격할 수 있습니다.
+기존 운영 서비스는 백업·도메인·롤백 확인 후 종료합니다.
 
-**데모 데이터** (API 키 없이 체험):
-```bash
-python -m scripts.seed_demo
-```
-> 11개 통화의 90일간 랜덤 워크 데이터를 생성합니다.
+[Vercel Schedules 설정](https://vercel.com/docs/schedules/configuration) · [예약 경로 인증](https://vercel.com/docs/schedules/handle-runs#path-targets) · [비공개 Blob](https://vercel.com/docs/vercel-blob/private-storage) · [Vercel CLI 배포](https://vercel.com/docs/cli/deploying-from-cli)
 
-### 4. 서버 실행
+## 브라우저 환율 알림
 
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
+소유자가 잠금을 해제하고 브라우저 알림을 허용하면 지정한 환율에 도달했을 때 알려줍니다. 대시보드를 열어 둔 동안 동작합니다.
 
-`http://localhost:8000` 접속
+## API와 검증
 
----
-
-## Project Structure
-
-```
-app/
-├── main.py                    # FastAPI 앱 진입점 + lifespan 관리
-├── config.py                  # 환경변수 설정 (Pydantic Settings)
-├── models/                    # SQLAlchemy ORM
-│   ├── database.py            # async 엔진 + 세션 팩토리
-│   ├── exchange_rate.py       # 환율 테이블 (currency_code+rate_date 복합 인덱스)
-│   └── alert.py               # 알림 설정 테이블 (is_active 인덱스)
-├── sources/                   # 데이터 수집 (Strategy 패턴)
-│   ├── base.py                # ExchangeRateSource 추상 클래스
-│   ├── koreaexim.py           # 수출입은행 API (7일 역추적, CNY→CNH 통일)
-│   ├── ecos.py                # 한국은행 ECOS API (일별 + 히스토리 조회)
-│   ├── hanabank.py            # 하나은행 스크래퍼 (POST/GET 폴백)
-│   └── aggregator.py          # 다중 소스 통합 + 우선순위 병합
-├── services/                  # 비즈니스 로직
-│   ├── rate_service.py        # 환율 캐시 (asyncio.Lock) + DB 저장 + WebSocket broadcast
-│   ├── timing_engine.py       # 3-Signal 타이밍 + 여행 플래너 (긴급도별 전략)
-│   ├── forecast_engine.py     # Monte Carlo 확률 예측 (Block Bootstrap, 5분 캐시)
-│   ├── alert_service.py       # 알림 평가 + 쿨다운 + Telegram 재시도
-│   └── scheduler.py           # 소스별 분리 스케줄링 (APScheduler)
-├── api/                       # 엔드포인트
-│   ├── routes_rates.py        # 환율 + 타이밍 + 예측 REST API
-│   ├── routes_alerts.py       # 알림 CRUD API
-│   └── websocket.py           # 실시간 WebSocket (자동 정리)
-├── schemas/                   # Pydantic 스키마
-│   ├── rate.py                # RateData, RateResponse, HistoricalRateResponse, TimingResponse
-│   └── alert.py               # AlertCreate (조건 검증), AlertResponse
-└── utils/                     # 유틸리티
-    ├── currency.py            # 11개 주요 통화 정의 + 포맷터
-    └── business_hours.py      # 은행 영업시간 + 한국 공휴일 판별 (2025~2028)
-
-static/                        # 프론트엔드
-├── index.html                 # SPA 대시보드 (접근성 aria 속성 포함)
-├── css/style.css              # 다크 테마 스타일 (반응형)
-├── js/app.js                  # 메인 로직 (WS 지수 백오프, 디바운스, Toast)
-└── images/                    # 스크린샷
-
-scripts/                       # 유틸리티 스크립트
-├── seed_real_history.py       # 수출입은행 API 90일 히스토리 시딩
-├── seed_demo.py               # API 키 없이 데모 데이터 생성
-└── full_test.py               # 서버 가동 상태에서 종합 테스트
-
-tests/                         # 테스트 코드 (pytest + pytest-asyncio)
-├── conftest.py                # 테스트 픽스처
-├── test_api.py                # API 엔드포인트 테스트
-├── test_schemas.py            # Pydantic 스키마 검증 테스트
-├── test_utils.py              # 유틸리티 테스트
-├── test_sources/              # 데이터 소스 테스트
-│   └── test_aggregator.py
-└── test_services/             # 서비스 로직 테스트
-    ├── test_timing_engine.py
-    ├── test_forecast_engine.py
-    └── test_rate_service.py
-
-render.yaml                    # Render 배포 설정 (Web + PostgreSQL)
-pyproject.toml                 # 패키지 설정 + 의존성
-.env.example                   # 환경변수 템플릿
-```
-
----
-
-## API Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/rates/latest` | 주요 11개 통화 최신 환율 |
-| `GET` | `/api/rates/timing/{currency}` | 환전 타이밍 분석 (3-Signal) |
-| `GET` | `/api/rates/travel-timing/{currency}?travel_date=` | 여행 환전 플래너 |
-| `GET` | `/api/rates/forecast/{currency}` | 환율 하락 확률 예측 (Monte Carlo) |
-| `GET` | `/api/rates/health/sources` | 데이터 소스 헬스체크 |
-| `GET` | `/api/rates/{currency}?days=30` | 환율 히스토리 (1~365일) |
-| `GET` | `/api/alerts/` | 활성 알림 목록 |
-| `POST` | `/api/alerts/` | 알림 추가 (below/above/percent_change) |
-| `DELETE` | `/api/alerts/{id}` | 알림 삭제 (soft delete) |
-| `WS` | `/ws/rates` | 실시간 환율 스트림 (snapshot + update) |
-| `GET` | `/docs` | Swagger UI |
-
----
-
-## Testing
+Swagger UI는 `/docs`, OpenAPI 문서는 `/openapi.json`입니다.
+최신값과 이력은 각각 `/api/rates/latest`, `/api/rates/USD?days=90`에서 조회합니다.
 
 ```bash
-# 단위 + 통합 테스트 (pytest)
-pip install -e ".[dev]"
-pytest
-
-# 서버 종합 테스트 (서버 가동 필요)
-python scripts/full_test.py
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npx playwright install chromium --only-shell
+npm run test:e2e
 ```
 
----
-
-## Deployment
-
-### Render
-
-`render.yaml`로 원클릭 배포:
-- Web Service (Python) + PostgreSQL 자동 구성
-- 환경변수 `DATABASE_URL` 자동 연결
-- `pip install -e ".[postgres]"`로 asyncpg 포함 빌드
-
-### 수동 배포
-
-```bash
-pip install -e ".[postgres]"
-export DATABASE_URL=postgresql://user:pass@host:5432/swap_spot
-export ENV=production
-uvicorn app.main:app --host 0.0.0.0 --port $PORT
-```
-
----
-
-## Disclaimer
-
-본 서비스의 환전 타이밍 추천 및 확률 예측은 **통계적 분석 도구**이며, 투자 또는 환전에 대한 전문적인 금융 조언이 아닙니다. 환율은 다양한 거시경제적 요인에 의해 변동되며, 과거 데이터가 미래 결과를 보장하지 않습니다.
+환전 추천과 확률 예측은 과거 관측을 바탕으로 계산한 참고 정보입니다.

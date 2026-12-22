@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { Chart } from 'chart.js';
 import { CurrencySelect } from './CurrencySelect';
 import { type Currency, won } from './model';
@@ -19,6 +19,7 @@ export default function HistoryChart({ currency, onCurrency }: {
   const rates = data?.data?.rates;
   const latest = rates?.at(-1);
   const hasDemoRates = rates?.some((point) => point.source === 'demo');
+  const chartInstance = useRef<Chart<'line'> | null>(null);
 
   const attachChart = useCallback((element: HTMLCanvasElement | null) => {
     if (!element || !rates?.length) return;
@@ -37,24 +38,29 @@ export default function HistoryChart({ currency, onCurrency }: {
             datasets: [{
               label: '일별 매매기준율',
               data: rates.map((point) => point.rate),
-              borderColor: '#00d68f',
-              backgroundColor: 'rgba(0, 214, 143, 0.1)',
+              borderColor: '#6be0c4',
+              backgroundColor: 'rgba(91, 215, 186, 0.12)',
               fill: true,
-              tension: 0.3,
-              pointRadius: 2,
+              pointRadius: rates.length > 20 ? 0 : 3,
+              pointHoverRadius: 5,
               borderWidth: 2.5,
             }],
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 260 },
             interaction: { intersect: false, mode: 'index' },
             scales: {
-              x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8b8fa3', maxTicksLimit: 10 } },
+              x: {
+                grid: { display: false },
+                border: { color: '#38516b' },
+                ticks: { color: '#a4b7cc', maxTicksLimit: 10, maxRotation: 0, autoSkipPadding: 12 },
+              },
               y: {
-                grid: { color: 'rgba(255,255,255,0.05)' },
-                ticks: { color: '#8b8fa3', callback: (value) => won(Number(value)) },
-                title: { display: true, text: currency === 'JPY' ? 'JPY 100엔당 원화' : currency + '/KRW (원)', color: '#8b8fa3' },
+                grid: { color: '#30445a', drawTicks: false },
+                border: { display: false },
+                ticks: { color: '#b7c7da', maxTicksLimit: 6, padding: 9, callback: (value) => won(Number(value)) },
               },
             },
             plugins: {
@@ -67,15 +73,17 @@ export default function HistoryChart({ currency, onCurrency }: {
             },
           },
         });
+        chartInstance.current = chart;
         setDrawError(false);
       },
     ).catch(() => { if (active) setDrawError(true); });
 
     return () => {
       active = false;
+      if (chartInstance.current === chart) chartInstance.current = null;
       chart?.destroy();
     };
-  }, [currency, rates]);
+  }, [rates]);
 
   const periodsLabel = periods.find(([value]) => value === days)?.[1];
   return (
@@ -91,27 +99,46 @@ export default function HistoryChart({ currency, onCurrency }: {
           </div>
         </div>
       </div>
-      <div role="status" className="chart-status">
-        {!data && '일별 이력을 불러오는 중입니다.'}
-        {data?.error && '일별 이력을 불러오지 못했습니다.'}
-        {rates?.length === 0 && '선택한 기간의 관측값이 없습니다.'}
-        {latest && <>최근 기준일 {latest.date} · {won(latest.rate)}</>}
-        {hasDemoRates && ' · 데모 이력 포함'}
-        {drawError && ' 차트를 표시하지 못했습니다.'}
+      <div className="chart-stage">
+        <div role="status" className="chart-status">
+          {latest && (
+            <>
+              <strong className="chart-rate">{won(latest.rate)}</strong>
+              <span>최근 기준일 {latest.date}{currency === 'JPY' && ' · 100엔당'}</span>
+            </>
+          )}
+          {hasDemoRates && <span className="chart-demo">데모 이력 포함</span>}
+          {!data && '일별 이력을 불러오는 중입니다.'}
+          {data?.error && '일별 이력을 불러오지 못했습니다.'}
+          {rates?.length === 0 && '선택한 기간의 관측값이 없습니다.'}
+          {drawError && '차트를 표시하지 못했습니다.'}
+        </div>
+        {rates && rates.length > 0 && (
+          <div className="chart-container">
+            <canvas id="rateChart" ref={attachChart} role="img" aria-label={currency + ' ' + periodsLabel + ' 일별 매매기준율 추이'} />
+          </div>
+        )}
       </div>
       {rates && rates.length > 0 && (
-        <div className="chart-container">
-          <canvas id="rateChart" ref={attachChart} role="img" aria-label={currency + ' ' + periodsLabel + ' 일별 매매기준율 추이'} />
-        </div>
-      )}
-      {rates && rates.length > 0 && (
-        <details className="chart-values">
+        <div className="chart-tools">
+          <details className="chart-values">
           <summary>일별 값 보기</summary>
           <table>
             <thead><tr><th scope="col">기준일</th><th scope="col">매매기준율{currency === 'JPY' ? ' (100엔당)' : ''}</th></tr></thead>
             <tbody>{rates.map((point) => <tr key={point.date}><td>{point.date}</td><td>{won(point.rate)}</td></tr>)}</tbody>
           </table>
-        </details>
+          </details>
+          <details className="chart-navigation">
+            <summary>차트 도구</summary>
+            <div className="zoom-controls" role="group" aria-label="차트 탐색 도구">
+            <button type="button" aria-label="차트 왼쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: 80, y: 0 })}>‹</button>
+            <button type="button" aria-label="차트 오른쪽으로 이동" onClick={() => chartInstance.current?.pan({ x: -80, y: 0 })}>›</button>
+            <button type="button" aria-label="차트 축소" onClick={() => chartInstance.current?.zoom({ x: 0.8, y: 1 })}>−</button>
+            <button type="button" aria-label="차트 확대" onClick={() => chartInstance.current?.zoom({ x: 1.2, y: 1 })}>+</button>
+            <button type="button" onClick={() => chartInstance.current?.resetZoom('none')}>초기화</button>
+            </div>
+          </details>
+        </div>
       )}
     </section>
   );

@@ -15,7 +15,7 @@ export function CurrencySelect({ id, value, onChange, compact = false, travel = 
   travel?: boolean;
 }) {
   return (
-    <select id={id} aria-label={travel ? '여행지 통화' : '통화'} value={value} onChange={(event) => onChange(event.target.value as Currency)}>
+    <select id={id} name={id} aria-label={travel ? '여행지 통화' : '통화'} value={value} onChange={(event) => onChange(event.target.value as Currency)}>
       {(travel ? travelOrder : currencyCodes).map((code) => (
         <option key={code} value={code}>{travel ? destinations[code] + ' (' + code + ')' : compact ? code : code + ' ' + currencies[code].name}</option>
       ))}

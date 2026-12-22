@@ -25,20 +25,33 @@ export default function Dashboard() {
 
   return (
     <>
-      <header>
+      <a className="skip-link" href="#dashboard">본문으로 건너뛰기</a>
+      <header className="site-header">
         <div className="header-content">
-          <h1>Swap Spot</h1>
-          <p className="subtitle">실시간 환율 모니터 &amp; 환전 타이밍 추천</p>
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">⇄</span>
+            <h1 translate="no">Swap Spot</h1>
+          </div>
+          <nav className="site-nav" aria-label="대시보드 바로가기">
+            <a href="#chart-heading">차트</a>
+            <a href="#analysis">분석</a>
+          </nav>
         </div>
       </header>
-      <main>
-        <LatestRates quotes={quotes} error={error} onCurrency={selectCurrency} />
-        <TimingPanel currency={timing} onCurrency={setTiming} />
-        <TravelPanel key={travel} currency={travel} onCurrency={setTravel} />
-        <ForecastPanel key={forecast} currency={forecast} onCurrency={setForecast} />
-        <HistoryChart currency={chart} onCurrency={setChart} />
+      <main id="dashboard" tabIndex={-1}>
+        <div id="market" className="market-workspace">
+          <LatestRates quotes={quotes} error={error} selectedCurrency={chart} onCurrency={selectCurrency} />
+          <HistoryChart currency={chart} onCurrency={setChart} />
+        </div>
+        <div id="analysis" className="analysis-workspace">
+          <TimingPanel currency={timing} onCurrency={setTiming} />
+          <div className="analysis-actions">
+            <TravelPanel key={travel} currency={travel} onCurrency={setTravel} />
+            <ForecastPanel key={forecast} currency={forecast} onCurrency={setForecast} />
+          </div>
+        </div>
         <footer className="disclaimer">
-          <p>본 서비스의 환전 타이밍 추천은 통계적 분석 도구입니다. 환율은 다양한 거시경제적 요인에 의해 변동되며, 과거 데이터가 미래 결과를 보장하지 않습니다.</p>
+          <p>과거 환율을 바탕으로 한 참고 정보입니다.</p>
         </footer>
       </main>
     </>

@@ -174,7 +174,7 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
 .travel-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.35rem 0.65rem; }
 .travel-input-group { display: grid; gap: 0.3rem; min-width: 0; }
 .travel-input-label { color: var(--text-secondary); font-size: 0.8rem; font-weight: 650; }
-#travel-analyze-btn, #forecast-btn {
+#travel-analyze-btn {
   min-height: 44px;
   padding: 0.4rem 0.9rem;
   border: 1px solid transparent;
@@ -184,14 +184,13 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   font-size: 0.85rem;
   font-weight: 680;
 }
-#travel-analyze-btn:not(:disabled):hover, #forecast-btn:not(:disabled):hover { background: var(--accent-dark); }
+#travel-analyze-btn:not(:disabled):hover { background: var(--accent-dark); }
 .field-error { grid-column: 1 / -1; color: var(--red); font-size: 0.78rem; }
 .travel-result-card { margin-top: 1rem; }
 .travel-target { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.35rem 0; color: var(--text-secondary); font-size: 0.88rem; }
 .travel-target strong { color: var(--text); font-variant-numeric: tabular-nums; }
 .travel-loading, .timing-loading, .forecast-loading { margin-top: 0.65rem; color: var(--text-secondary); font-size: 0.86rem; }
 
-.forecast-horizon-card { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
 .forecast-section h2 { word-break: keep-all; }
 .forecast-explanation { margin-block: 0.7rem 0.4rem; color: var(--text-secondary); font-size: 0.85rem; }
 .forecast-explanation strong { color: var(--text); }
@@ -221,6 +220,24 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .travel-target { padding-top: 0.35rem; }
   .analysis-workspace { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .analysis-actions { display: contents; }
+  .forecast-section .period-btn { min-height: 36px; }
+  .forecast-explanation { margin-block: 0.4rem 0.35rem; }
+  .forecast-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+  .target-row {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.35rem;
+    padding: 0.28rem 0.45rem;
+    border-radius: 5px;
+    background: var(--surface-hover);
+    font-size: 0.8rem;
+  }
+  .target-bar-wrap { grid-column: 1 / -1; grid-row: 2; height: 0.25rem; }
+  .target-prob { grid-column: 2; grid-row: 1; }
+}
+
+@media (900px <= width < 1160px) {
+  .analysis-workspace { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr); }
 }
 
 @media (min-width: 900px) and (max-height: 760px) {
@@ -240,6 +257,9 @@ select:hover, input[type="date"]:hover { border-color: var(--accent); }
   .chart-container { min-height: 10.5rem; }
   .analysis-workspace section { padding-block: 0.65rem; }
   .analysis-card-heading { margin-bottom: 0.6rem; }
+  .forecast-section .analysis-card-heading { margin-bottom: 0.4rem; }
+  .forecast-explanation { margin-block: 0.3rem; }
+  .target-row { padding-block: 0.15rem; }
 }
 
 @media (max-width: 900px) {

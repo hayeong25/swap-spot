@@ -34,7 +34,7 @@ export default function Dashboard() {
           <TimingPanel currency={currency} />
           <div className="analysis-actions">
             <TravelPanel currency={currency} />
-            <ForecastPanel currency={currency} />
+            <ForecastPanel key={currency} currency={currency} />
           </div>
         </div>
       </main>

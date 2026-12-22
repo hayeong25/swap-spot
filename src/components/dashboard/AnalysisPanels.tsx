@@ -110,23 +110,19 @@ export function TravelPanel({ currency }: PanelProps) {
 }
 
 export function ForecastPanel({ currency }: PanelProps) {
-  const [version, setVersion] = useState(0);
   const [weeks, setWeeks] = useState(1);
-  const path = version ? '/api/rates/forecast/' + currency + '?analysis=' + version : null;
-  const result = useRequest<Forecast>(path);
+  const result = useRequest<Forecast>('/api/rates/forecast/' + currency);
   const data = result?.data;
   const horizon = data?.horizons?.find((item) => item.weeks === weeks) ?? data?.horizons?.[0];
 
   return (
     <section className="forecast-section" aria-labelledby="forecast-heading" aria-describedby="forecast-heading-currency">
       <AnalysisHeading id="forecast-heading" title="환율이 이 가격까지 내려갈까?" currency={currency} />
-      <button id="forecast-btn" type="button" disabled={Boolean(path && !result)}
-        onClick={() => setVersion((previous) => previous + 1)}>확률 보기</button>
       <div id="forecast-result" aria-live="polite">
-        {path && !result && <div className="forecast-loading">확률을 계산하는 중…</div>}
+        {!result && <div className="forecast-loading">확률을 계산하는 중…</div>}
         {(result?.error || data?.error) && <div className="forecast-loading">{data?.error ?? result?.error}</div>}
         {data && !data.error && horizon && (
-          <div className="forecast-horizon-card">
+          <>
             <div className="period-buttons" role="group" aria-label="예측 기간">
               {data.horizons.map((item) => (
                 <button type="button" className={'period-btn' + (item.weeks === horizon.weeks ? ' active' : '')}
@@ -151,7 +147,7 @@ export function ForecastPanel({ currency }: PanelProps) {
                 );
               })}
             </ul>
-          </div>
+          </>
         )}
       </div>
     </section>

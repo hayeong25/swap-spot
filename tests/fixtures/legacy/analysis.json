@@ -1,0 +1,1270 @@
+{
+  "legacyHead": "59f1c76",
+  "now": "2026-12-21T15:05:00+00:00",
+  "sampleFractions": [
+    0.011,
+    0.811,
+    0.241,
+    0.599,
+    0.389,
+    0.997,
+    0.121
+  ],
+  "cases": [
+    {
+      "name": "timing missing history",
+      "kind": "timing",
+      "rates": [],
+      "latest": 1310,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "recommendation": "HOLD",
+        "confidence": 0,
+        "current_rate": 1310,
+        "signals": {},
+        "percentile_90d": 50.0,
+        "ma_short": 0,
+        "ma_long": 0,
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "timing insufficient history",
+      "kind": "timing",
+      "rates": [
+        1300,
+        1310,
+        1290
+      ],
+      "latest": null,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "recommendation": "HOLD",
+        "confidence": 0.5,
+        "current_rate": 1290,
+        "signals": {
+          "moving_average": "HOLD",
+          "percentile": "HOLD",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 0.0,
+        "ma_short": 1290,
+        "ma_long": 1290,
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "timing tied percentile and flat sample",
+      "kind": "timing",
+      "rates": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "latest": null,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "recommendation": "HOLD",
+        "confidence": 0.5,
+        "current_rate": 100,
+        "signals": {
+          "moving_average": "HOLD",
+          "percentile": "BUY",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 0.0,
+        "ma_short": 100.0,
+        "ma_long": 100.0,
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "timing buy vote",
+      "kind": "timing",
+      "rates": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        80
+      ],
+      "latest": null,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "recommendation": "BUY",
+        "confidence": 0.67,
+        "current_rate": 80,
+        "signals": {
+          "moving_average": "WAIT",
+          "percentile": "BUY",
+          "bollinger": "BUY"
+        },
+        "percentile_90d": 0.0,
+        "ma_short": 96.0,
+        "ma_long": 99.0,
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "timing wait vote",
+      "kind": "timing",
+      "rates": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        120
+      ],
+      "latest": null,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "recommendation": "WAIT",
+        "confidence": 0.67,
+        "current_rate": 120,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "WAIT"
+        },
+        "percentile_90d": 95.0,
+        "ma_short": 104.0,
+        "ma_long": 101.0,
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "timing appended current quote",
+      "kind": "timing",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "recommendation": "HOLD",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day -1",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2026-12-21",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2026-12-21",
+        "days_remaining": 0,
+        "recommendation": "BUY",
+        "urgency": "immediate",
+        "urgency_label": "즉시 환전",
+        "confidence": 1.0,
+        "current_rate": 1412.45,
+        "signals": {},
+        "percentile_90d": 50.0,
+        "message": "출발일이 지났거나 당일입니다. 즉시 환전하세요.",
+        "tip": "지금 바로 환전하세요.",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 0",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2026-12-22",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2026-12-22",
+        "days_remaining": 0,
+        "recommendation": "BUY",
+        "urgency": "immediate",
+        "urgency_label": "즉시 환전",
+        "confidence": 1.0,
+        "current_rate": 1412.45,
+        "signals": {},
+        "percentile_90d": 50.0,
+        "message": "출발일이 지났거나 당일입니다. 즉시 환전하세요.",
+        "tip": "지금 바로 환전하세요.",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 6",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2026-12-28",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2026-12-28",
+        "days_remaining": 6,
+        "recommendation": "BUY",
+        "urgency": "immediate",
+        "urgency_label": "즉시 환전",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "target_rate": null,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "message": "출발까지 6일 남았습니다. 현재 USD 환율 1,412.45원 (90일 중 상위 5%). 출발이 임박하여 즉시 환전을 권장합니다.",
+        "tip": "남은 기간이 짧아 지금 전액 환전하는 것이 안전합니다.",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 7",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2026-12-29",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2026-12-29",
+        "days_remaining": 7,
+        "recommendation": "BUY",
+        "urgency": "urgent",
+        "urgency_label": "긴급",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "target_rate": null,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "message": "출발까지 7일 남았습니다. 현재 USD 환율 1,412.45원 (90일 중 상위 5%). 환전 시기가 다가왔습니다. 빠른 환전을 추천합니다.",
+        "tip": "분할 환전 추천: 지금 70%, 출발 직전 나머지 30%",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 13",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2027-01-04",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2027-01-04",
+        "days_remaining": 13,
+        "recommendation": "BUY",
+        "urgency": "urgent",
+        "urgency_label": "긴급",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "target_rate": null,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "message": "출발까지 13일 남았습니다. 현재 USD 환율 1,412.45원 (90일 중 상위 5%). 환전 시기가 다가왔습니다. 빠른 환전을 추천합니다.",
+        "tip": "분할 환전 추천: 지금 70%, 출발 직전 나머지 30%",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 14",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2027-01-05",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2027-01-05",
+        "days_remaining": 14,
+        "recommendation": "HOLD",
+        "urgency": "caution",
+        "urgency_label": "주의",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "target_rate": 1289.86,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "message": "출발까지 14일 남았습니다. 현재 USD 환율 1,412.45원 (90일 중 상위 5%). 조금 더 관망 후 하락 시 환전하세요. 약 1,289.86원 이하로 내려오면 환전 적기입니다.",
+        "tip": "목표 환율 1,289.86원 부근에서 환전 추천. 지금 50%, 목표 도달 시 나머지 50%",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 29",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2027-01-20",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2027-01-20",
+        "days_remaining": 29,
+        "recommendation": "HOLD",
+        "urgency": "caution",
+        "urgency_label": "주의",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "target_rate": 1289.86,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "message": "출발까지 29일 남았습니다. 현재 USD 환율 1,412.45원 (90일 중 상위 5%). 조금 더 관망 후 하락 시 환전하세요. 약 1,289.86원 이하로 내려오면 환전 적기입니다.",
+        "tip": "목표 환율 1,289.86원 부근에서 환전 추천. 지금 50%, 목표 도달 시 나머지 50%",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel Seoul D-day 30",
+      "kind": "travel",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": "2027-01-21",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2027-01-21",
+        "days_remaining": 30,
+        "recommendation": "HOLD",
+        "urgency": "relaxed",
+        "urgency_label": "여유",
+        "confidence": 0.5,
+        "current_rate": 1412.45,
+        "target_rate": 1289.86,
+        "signals": {
+          "moving_average": "BUY",
+          "percentile": "WAIT",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 95.2,
+        "ma_short": 1393.39,
+        "ma_long": 1343.29,
+        "message": "출발까지 30일 남았습니다. 현재 USD 환율 1,412.45원 (90일 중 상위 5%)로 보통 수준입니다. 조금 더 지켜보다 하락 시 환전하세요. 약 1,289.86원 이하로 떨어지면 환전 적기입니다.",
+        "tip": "목표 환율 1,289.86원 부근에서 환전 추천. 지금 30~50%, 목표 도달 시 나머지",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel relaxed buy",
+      "kind": "travel",
+      "rates": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        80
+      ],
+      "latest": null,
+      "travelDate": "2027-01-21",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2027-01-21",
+        "days_remaining": 30,
+        "recommendation": "BUY",
+        "urgency": "relaxed",
+        "urgency_label": "여유",
+        "confidence": 0.67,
+        "current_rate": 80,
+        "target_rate": null,
+        "signals": {
+          "moving_average": "WAIT",
+          "percentile": "BUY",
+          "bollinger": "BUY"
+        },
+        "percentile_90d": 0.0,
+        "ma_short": 96.0,
+        "ma_long": 99.0,
+        "message": "출발까지 30일 남았습니다. 현재 USD 환율 80.00원 (90일 중 하위 0%)로 매수 적기입니다. 지금 일부 환전해두면 유리합니다.",
+        "tip": "분할 환전 추천: 지금 50%, 출발 2주 전 나머지 50%",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "travel urgent hold flips to buy",
+      "kind": "travel",
+      "rates": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "latest": null,
+      "travelDate": "2026-12-29",
+      "expected": {
+        "currency_code": "USD",
+        "travel_date": "2026-12-29",
+        "days_remaining": 7,
+        "recommendation": "BUY",
+        "urgency": "urgent",
+        "urgency_label": "긴급",
+        "confidence": 0.5,
+        "current_rate": 100,
+        "target_rate": null,
+        "signals": {
+          "moving_average": "HOLD",
+          "percentile": "BUY",
+          "bollinger": "HOLD"
+        },
+        "percentile_90d": 0.0,
+        "ma_short": 100.0,
+        "ma_long": 100.0,
+        "message": "출발까지 7일 남았습니다. 현재 USD 환율 100.00원 (90일 중 하위 0%). 환전 시기가 다가왔습니다. 빠른 환전을 추천합니다.",
+        "tip": "분할 환전 추천: 지금 70%, 출발 직전 나머지 30%",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "forecast insufficient history",
+      "kind": "forecast",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23
+      ],
+      "latest": 1412.45,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "current_rate": 1412.45,
+        "data_points": 14,
+        "horizons": [],
+        "error": "데이터가 부족하여 예측할 수 없습니다.",
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 0
+    },
+    {
+      "name": "forecast threshold exactly 15 dates",
+      "kind": "forecast",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99
+      ],
+      "latest": null,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "current_rate": 1359.99,
+        "data_points": 15,
+        "daily_volatility_pct": 1.629,
+        "annual_volatility_pct": 25.9,
+        "num_simulations": 5000,
+        "horizons": [
+          {
+            "weeks": 1,
+            "business_days": 5,
+            "targets": [
+              {
+                "rate": 1352.58,
+                "label": "1,352.58원",
+                "probability": 0.571
+              },
+              {
+                "rate": 1345.21,
+                "label": "1,345.21원",
+                "probability": 0.143
+              },
+              {
+                "rate": 1333.01,
+                "label": "1,333.01원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1311.33,
+                "label": "1,311.33원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1355.76,
+              "p25": 1368.56,
+              "p50": 1390.05,
+              "p75": 1398.21,
+              "p95": 1436.44
+            }
+          },
+          {
+            "weeks": 2,
+            "business_days": 10,
+            "targets": [
+              {
+                "rate": 1349.52,
+                "label": "1,349.52원",
+                "probability": 0.286
+              },
+              {
+                "rate": 1339.13,
+                "label": "1,339.13원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1321.99,
+                "label": "1,321.99원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1304.51,
+                "label": "1,304.51원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1408.08,
+              "p25": 1418.36,
+              "p50": 1453.61,
+              "p75": 1483.41,
+              "p95": 1509.9
+            }
+          },
+          {
+            "weeks": 3,
+            "business_days": 15,
+            "targets": [
+              {
+                "rate": 1347.18,
+                "label": "1,347.18원",
+                "probability": 0.143
+              },
+              {
+                "rate": 1334.48,
+                "label": "1,334.48원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1313.6,
+                "label": "1,313.60원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1304.51,
+                "label": "1,304.51원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1443.39,
+              "p25": 1478.9,
+              "p50": 1501.82,
+              "p75": 1517.25,
+              "p95": 1532.72
+            }
+          }
+        ],
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 55000
+    },
+    {
+      "name": "forecast quote below append threshold",
+      "kind": "forecast",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1377.455,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "current_rate": 1377.455,
+        "data_points": 20,
+        "daily_volatility_pct": 1.504,
+        "annual_volatility_pct": 23.9,
+        "num_simulations": 5000,
+        "horizons": [
+          {
+            "weeks": 1,
+            "business_days": 5,
+            "targets": [
+              {
+                "rate": 1370.52,
+                "label": "1,370.52원",
+                "probability": 0.572
+              },
+              {
+                "rate": 1363.63,
+                "label": "1,363.63원",
+                "probability": 0.143
+              },
+              {
+                "rate": 1352.21,
+                "label": "1,352.21원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1331.91,
+                "label": "1,331.91원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1378.68,
+              "p25": 1384.64,
+              "p50": 1410.95,
+              "p75": 1415.17,
+              "p95": 1420.71
+            }
+          },
+          {
+            "weeks": 2,
+            "business_days": 10,
+            "targets": [
+              {
+                "rate": 1367.66,
+                "label": "1,367.66원",
+                "probability": 0.571
+              },
+              {
+                "rate": 1357.94,
+                "label": "1,357.94원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1341.9,
+                "label": "1,341.90원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1313.48,
+                "label": "1,313.48원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1393.99,
+              "p25": 1407.14,
+              "p50": 1442.51,
+              "p75": 1468.3,
+              "p95": 1521.22
+            }
+          },
+          {
+            "weeks": 3,
+            "business_days": 15,
+            "targets": [
+              {
+                "rate": 1365.47,
+                "label": "1,365.47원",
+                "probability": 0.286
+              },
+              {
+                "rate": 1353.6,
+                "label": "1,353.60원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1334.03,
+                "label": "1,334.03원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1309.68,
+                "label": "1,309.68원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1432.17,
+              "p25": 1432.76,
+              "p50": 1467.27,
+              "p75": 1490.51,
+              "p95": 1507.38
+            }
+          }
+        ],
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 55000
+    },
+    {
+      "name": "forecast quote above append threshold",
+      "kind": "forecast",
+      "rates": [
+        1298.23,
+        1304.51,
+        1288.72,
+        1309.12,
+        1310.05,
+        1333.78,
+        1300.02,
+        1321.59,
+        1329.37,
+        1309.68,
+        1340.18,
+        1327.49,
+        1360.78,
+        1340.23,
+        1359.99,
+        1363.44,
+        1392.98,
+        1400.12,
+        1383.94,
+        1377.45
+      ],
+      "latest": 1412.45,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "current_rate": 1412.45,
+        "data_points": 21,
+        "daily_volatility_pct": 1.544,
+        "annual_volatility_pct": 24.5,
+        "num_simulations": 5000,
+        "horizons": [
+          {
+            "weeks": 1,
+            "business_days": 5,
+            "targets": [
+              {
+                "rate": 1405.15,
+                "label": "1,405.15원",
+                "probability": 0.714
+              },
+              {
+                "rate": 1397.9,
+                "label": "1,397.90원",
+                "probability": 0.143
+              },
+              {
+                "rate": 1385.88,
+                "label": "1,385.88원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1364.52,
+                "label": "1,364.52원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1399.77,
+              "p25": 1409.13,
+              "p50": 1446.79,
+              "p75": 1451.13,
+              "p95": 1458.85
+            }
+          },
+          {
+            "weeks": 2,
+            "business_days": 10,
+            "targets": [
+              {
+                "rate": 1402.14,
+                "label": "1,402.14원",
+                "probability": 0.714
+              },
+              {
+                "rate": 1391.91,
+                "label": "1,391.91원",
+                "probability": 0.143
+              },
+              {
+                "rate": 1375.03,
+                "label": "1,375.03원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1345.14,
+                "label": "1,345.14원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1428.29,
+              "p25": 1465.24,
+              "p50": 1475.63,
+              "p75": 1502.69,
+              "p95": 1545.09
+            }
+          },
+          {
+            "weeks": 3,
+            "business_days": 15,
+            "targets": [
+              {
+                "rate": 1399.84,
+                "label": "1,399.84원",
+                "probability": 0.429
+              },
+              {
+                "rate": 1387.34,
+                "label": "1,387.34원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1366.75,
+                "label": "1,366.75원",
+                "probability": 0.0
+              },
+              {
+                "rate": 1330.47,
+                "label": "1,330.47원",
+                "probability": 0.0
+              }
+            ],
+            "distribution": {
+              "p5": 1500.11,
+              "p25": 1500.73,
+              "p50": 1508.68,
+              "p75": 1544.45,
+              "p95": 1552.5
+            }
+          }
+        ],
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 55000
+    },
+    {
+      "name": "forecast flat ties and target deduplication",
+      "kind": "forecast",
+      "rates": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "latest": null,
+      "travelDate": null,
+      "expected": {
+        "currency_code": "USD",
+        "current_rate": 100,
+        "data_points": 20,
+        "daily_volatility_pct": 0.0,
+        "annual_volatility_pct": 0.0,
+        "num_simulations": 5000,
+        "horizons": [
+          {
+            "weeks": 1,
+            "business_days": 5,
+            "targets": [
+              {
+                "rate": 100.0,
+                "label": "100.00원",
+                "probability": 1.0
+              }
+            ],
+            "distribution": {
+              "p5": 100.0,
+              "p25": 100.0,
+              "p50": 100.0,
+              "p75": 100.0,
+              "p95": 100.0
+            }
+          },
+          {
+            "weeks": 2,
+            "business_days": 10,
+            "targets": [
+              {
+                "rate": 100.0,
+                "label": "100.00원",
+                "probability": 1.0
+              }
+            ],
+            "distribution": {
+              "p5": 100.0,
+              "p25": 100.0,
+              "p50": 100.0,
+              "p75": 100.0,
+              "p95": 100.0
+            }
+          },
+          {
+            "weeks": 3,
+            "business_days": 15,
+            "targets": [
+              {
+                "rate": 100.0,
+                "label": "100.00원",
+                "probability": 1.0
+              }
+            ],
+            "distribution": {
+              "p5": 100.0,
+              "p25": 100.0,
+              "p50": 100.0,
+              "p75": 100.0,
+              "p95": 100.0
+            }
+          }
+        ],
+        "updated_at": "2026-12-22T00:05:00+09:00"
+      },
+      "sampleCalls": 55000
+    }
+  ]
+}

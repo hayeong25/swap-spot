@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { ForecastPanel, TravelPanel } from './AnalysisPanels';
 import HistoryChart from './HistoryChart';
@@ -20,7 +21,7 @@ export default function Dashboard() {
       <header className="site-header">
         <div className="header-content">
           <div className="brand">
-            <span className="brand-mark" aria-hidden="true">⇄</span>
+            <Image className="brand-mark" src="/swap-spot.png" alt="" width={36} height={36} unoptimized />
             <h1 translate="no">Swap Spot</h1>
           </div>
         </div>

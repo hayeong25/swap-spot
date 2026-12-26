@@ -1,13 +1,15 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getHistoryCoverage, latestBefore, mergeDailyRates, selectDailyRates, summarizeHistory } from '../src/lib/storage/history';
-import { LocalJsonStore } from '../src/lib/storage/blob';
+import { jsonStore, LocalJsonStore } from '../src/lib/storage/blob';
 import { businessDate, shiftDate, type DailyRate } from '../src/lib/rates/contracts';
 
 const paths: string[] = [];
 afterEach(async () => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
   for (const path of paths.splice(0)) await rm(path, { recursive: true, force: true });
 });
 
@@ -54,4 +56,26 @@ it('rejects a stale write and leaves the winning value readable', async () => {
   await other.write('alerts/v1.json', { value: 2 }, snapshot!.etag);
   await expect(first.write('alerts/v1.json', { value: 3 }, snapshot!.etag)).rejects.toThrow(/changed/);
   expect((await first.read('alerts/v1.json'))?.value).toEqual({ value: 2 });
+});
+
+it('uses the strong Blob ETag for conditional writes', async () => {
+  vi.stubEnv('BLOB_READ_WRITE_TOKEN', 'vercel_blob_rw_teststore_example');
+  vi.stubEnv('BLOB_STORE_ID', undefined);
+  vi.stubEnv('VERCEL_OIDC_TOKEN', undefined);
+  const etag = '"history-v1"';
+  const fetchBlob = vi.fn(async (_url: string, request: RequestInit) => {
+    const headers = new Headers(request.headers);
+    if (request.method === 'GET') {
+      const uncompressed = headers.get('accept-encoding') === 'identity';
+      return Response.json({ version: 1 }, { headers: { etag: uncompressed ? etag : 'W/' + etag } });
+    }
+    expect(headers.get('x-if-match')).toBe(etag);
+    return Response.json({ etag: '"history-v2"' });
+  });
+  vi.stubGlobal('fetch', fetchBlob);
+  const store = jsonStore();
+  const snapshot = await store.read('history/v1.json');
+  expect(snapshot).toEqual({ value: { version: 1 }, etag });
+  await store.write('history/v1.json', { version: 2 }, etag);
+  expect(fetchBlob).toHaveBeenCalledTimes(2);
 });

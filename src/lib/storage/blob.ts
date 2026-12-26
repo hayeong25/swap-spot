@@ -17,7 +17,12 @@ export interface JsonStore {
 
 class BlobJsonStore implements JsonStore {
   async read(key: string): Promise<Snapshot | null> {
-    const result = await get(key, { access: 'private', useCache: false });
+    // Blob's compressed responses use weak ETags, which cannot match a conditional write.
+    const result = await get(key, {
+      access: 'private',
+      useCache: false,
+      headers: { 'Accept-Encoding': 'identity' },
+    });
     if (!result) return null;
     if (result.statusCode !== 200 || !result.stream) throw new Error('Blob read failed');
     return { etag: result.blob.etag, value: await new Response(result.stream).json() };
